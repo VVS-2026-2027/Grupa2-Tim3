@@ -56,4 +56,7 @@ public class ProcjenaCekanjaBenchmark
 
     [Benchmark(Baseline = true, Description = "V1 original")]
     public int V1() => _servis.IzracunajMinuteCekanja(_lista, _trazeniId, TrajanjePregledaMin, MinutaRadnogDana);
+
+    [Benchmark(Description = "V2 prekid petlje")]
+    public int V2() => _servis.IzracunajMinuteCekanja2(_lista, _trazeniId, TrajanjePregledaMin, MinutaRadnogDana);
 }

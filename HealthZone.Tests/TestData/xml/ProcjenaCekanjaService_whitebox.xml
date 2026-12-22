@@ -564,4 +564,79 @@
     <minutaRadnogDana>0</minutaRadnogDana>
     <ocekivaneMinute>0</ocekivaneMinute>
   </scenarij>
+  <scenarij id="RG-01" grupa="RG" opis="Isti prioritet i isti datum: odlučuje redoslijed unosa (A prije K)">
+    <pacijenti>
+      <pacijent korisnikId="A" prioritet="Srednji" prijavaPrijeSati="5" />
+      <pacijent korisnikId="K" prioritet="Srednji" prijavaPrijeSati="5" />
+    </pacijenti>
+    <korisnikId>K</korisnikId>
+    <trajanjePregledaMin>20</trajanjePregledaMin>
+    <minutaRadnogDana>0</minutaRadnogDana>
+    <ocekivaneMinute>20</ocekivaneMinute>
+  </scenarij>
+  <scenarij id="RG-02" grupa="RG" opis="Isti prioritet i isti datum: K unesen prije A">
+    <pacijenti>
+      <pacijent korisnikId="K" prioritet="Srednji" prijavaPrijeSati="5" />
+      <pacijent korisnikId="A" prioritet="Srednji" prijavaPrijeSati="5" />
+    </pacijenti>
+    <korisnikId>K</korisnikId>
+    <trajanjePregledaMin>20</trajanjePregledaMin>
+    <minutaRadnogDana>0</minutaRadnogDana>
+    <ocekivaneMinute>0</ocekivaneMinute>
+  </scenarij>
+  <scenarij id="RG-03" grupa="RG" opis="K dva puta, kasniji unos ima raniju prijavu">
+    <pacijenti>
+      <pacijent korisnikId="K" prioritet="Srednji" prijavaPrijeSati="1" />
+      <pacijent korisnikId="A" prioritet="Srednji" prijavaPrijeSati="5" />
+      <pacijent korisnikId="K" prioritet="Srednji" prijavaPrijeSati="6" />
+    </pacijenti>
+    <korisnikId>K</korisnikId>
+    <trajanjePregledaMin>20</trajanjePregledaMin>
+    <minutaRadnogDana>0</minutaRadnogDana>
+    <ocekivaneMinute>0</ocekivaneMinute>
+  </scenarij>
+  <scenarij id="RG-04" grupa="RG" opis="K dva puta, oba iza A">
+    <pacijenti>
+      <pacijent korisnikId="A" prioritet="Srednji" prijavaPrijeSati="5" />
+      <pacijent korisnikId="K" prioritet="Srednji" prijavaPrijeSati="1" />
+      <pacijent korisnikId="K" prioritet="Srednji" prijavaPrijeSati="3" />
+    </pacijenti>
+    <korisnikId>K</korisnikId>
+    <trajanjePregledaMin>20</trajanjePregledaMin>
+    <minutaRadnogDana>0</minutaRadnogDana>
+    <ocekivaneMinute>20</ocekivaneMinute>
+  </scenarij>
+  <scenarij id="RG-05" grupa="RG" opis="K dva puta, prvi unos je raniji">
+    <pacijenti>
+      <pacijent korisnikId="K" prioritet="Srednji" prijavaPrijeSati="5" />
+      <pacijent korisnikId="A" prioritet="Srednji" prijavaPrijeSati="3" />
+      <pacijent korisnikId="K" prioritet="Srednji" prijavaPrijeSati="1" />
+    </pacijenti>
+    <korisnikId>K</korisnikId>
+    <trajanjePregledaMin>20</trajanjePregledaMin>
+    <minutaRadnogDana>0</minutaRadnogDana>
+    <ocekivaneMinute>0</ocekivaneMinute>
+  </scenarij>
+  <scenarij id="RG-06" grupa="RG" opis="K dva puta s različitim prioritetom (jednom korisnik nije učitan)">
+    <pacijenti>
+      <pacijent korisnikId="K" prioritet="bezKorisnika" prijavaPrijeSati="9" />
+      <pacijent korisnikId="A" prioritet="Srednji" prijavaPrijeSati="5" />
+      <pacijent korisnikId="K" prioritet="Visok" prijavaPrijeSati="1" />
+    </pacijenti>
+    <korisnikId>K</korisnikId>
+    <trajanjePregledaMin>20</trajanjePregledaMin>
+    <minutaRadnogDana>0</minutaRadnogDana>
+    <ocekivaneMinute>0</ocekivaneMinute>
+  </scenarij>
+  <scenarij id="RG-07" grupa="RG" opis="K dva puta, drugi unos ima niži prioritet">
+    <pacijenti>
+      <pacijent korisnikId="K" prioritet="Visok" prijavaPrijeSati="1" />
+      <pacijent korisnikId="A" prioritet="Srednji" prijavaPrijeSati="5" />
+      <pacijent korisnikId="K" prioritet="bezKorisnika" prijavaPrijeSati="9" />
+    </pacijenti>
+    <korisnikId>K</korisnikId>
+    <trajanjePregledaMin>20</trajanjePregledaMin>
+    <minutaRadnogDana>0</minutaRadnogDana>
+    <ocekivaneMinute>0</ocekivaneMinute>
+  </scenarij>
 </scenariji>
