@@ -44,4 +44,7 @@ public class ListaCekanjaRedoslijedBenchmark
 
     [Benchmark(Description = "V2 kesirani prioriteti")]
     public int V2() => KorisnikNaListiService.IzracunajRedoslijed2(_lista, Sada).Count;
+
+    [Benchmark(Description = "V3 granice datuma")]
+    public int V3() => KorisnikNaListiService.IzracunajRedoslijed3(_lista, Sada).Count;
 }

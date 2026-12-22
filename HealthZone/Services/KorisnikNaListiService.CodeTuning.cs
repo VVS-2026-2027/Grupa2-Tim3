@@ -66,5 +66,66 @@ namespace HealthZone.Services
 
             return jedinstveni;
         }
+
+        // ─── VERZIJA 3 ───────────────────────────────────────────────────────
+        // Tehnika: TUNING IZRAZA – unaprijed izračunati rezultati (granice datuma).
+        // (sada − Datum).TotalDays pravi TimeSpan i dijeli u double za svakog pacijenta.
+        // Granice 14 i 30 dana se izračunaju jednom kao datumi, pa ostaje samo poređenje
+        // dva DateTime-a: dana > 30  ⇔  Datum < sada − 30 dana.
+        public static List<KorisnikNaListi> IzracunajRedoslijed3(IList<KorisnikNaListi> lista, DateTime sada)
+        {
+            if (lista == null)
+                throw new Exception(PorukaNemaListe);
+
+            var jedinstveni = new List<KorisnikNaListi>();
+            foreach (var k in lista)
+            {
+                if (k == null)
+                    continue;
+
+                bool duplikat = false;
+                foreach (var j in jedinstveni)
+                {
+                    if (j.KorisnikID == k.KorisnikID)
+                        duplikat = true;
+                }
+
+                if (!duplikat)
+                    jedinstveni.Add(k);
+            }
+
+            // ← TUNING: granice jednom, izvan petlje
+            var granica30 = sada.AddDays(-30);
+            var granica14 = sada.AddDays(-14);
+
+            var efektivni = new int[jedinstveni.Count];
+            for (int i = 0; i < jedinstveni.Count; i++)
+            {
+                int prioritet = (int)(jedinstveni[i].Korisnik?.Prioritet ?? Prioritet.Nizak);
+                var datum = jedinstveni[i].Datum;
+                if (datum < granica30)
+                    prioritet += 2;
+                else if (datum < granica14)
+                    prioritet += 1;
+                if (prioritet > (int)Prioritet.Visok)
+                    prioritet = (int)Prioritet.Visok;
+                efektivni[i] = prioritet;
+            }
+
+            for (int i = 0; i < jedinstveni.Count - 1; i++)
+            {
+                for (int j = 0; j < jedinstveni.Count - 1 - i; j++)
+                {
+                    if (efektivni[j + 1] > efektivni[j]
+                        || (efektivni[j + 1] == efektivni[j] && jedinstveni[j + 1].Datum < jedinstveni[j].Datum))
+                    {
+                        (jedinstveni[j], jedinstveni[j + 1]) = (jedinstveni[j + 1], jedinstveni[j]);
+                        (efektivni[j], efektivni[j + 1]) = (efektivni[j + 1], efektivni[j]);
+                    }
+                }
+            }
+
+            return jedinstveni;
+        }
     }
 }
