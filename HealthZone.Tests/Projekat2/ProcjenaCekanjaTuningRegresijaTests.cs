@@ -21,6 +21,9 @@ public static class ProcjenaCekanjaTuningPodaci
         ("V3 rad izvan petlje", (s, l, k, t, m) => s.IzracunajMinuteCekanja3(l, k, t, m)),
         ("V4 redukcija jacine", (s, l, k, t, m) => s.IzracunajMinuteCekanja4(l, k, t, m)),
         ("V5 bez sortiranja", (s, l, k, t, m) => s.IzracunajMinuteCekanja5(l, k, t, m)),
+        ("V6 refaktoring 1", (s, l, k, t, m) => s.IzracunajMinuteCekanja6(l, k, t, m)),
+        ("V7 refaktoring 2", (s, l, k, t, m) => s.IzracunajMinuteCekanja7(l, k, t, m)),
+        ("V8 refaktoring 3", (s, l, k, t, m) => s.IzracunajMinuteCekanja8(l, k, t, m)),
     };
 
     // Kombinacija svaka verzija × svaki scenarij (validni: očekivane minute; izuzeci: poruka).

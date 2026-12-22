@@ -68,4 +68,7 @@ public class ProcjenaCekanjaBenchmark
 
     [Benchmark(Description = "V5 bez sortiranja")]
     public int V5() => _servis.IzracunajMinuteCekanja5(_lista, _trazeniId, TrajanjePregledaMin, MinutaRadnogDana);
+
+    [Benchmark(Description = "V8 refaktorisana")]
+    public int V8() => _servis.IzracunajMinuteCekanja8(_lista, _trazeniId, TrajanjePregledaMin, MinutaRadnogDana);
 }
