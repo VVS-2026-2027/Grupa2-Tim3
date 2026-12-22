@@ -194,5 +194,58 @@ namespace HealthZone.Services
 
             return jedinstveni;
         }
+
+        // ─── VERZIJA 5 ───────────────────────────────────────────────────────
+        // Tehnika: TUNING PODATAKA – korištenje suplementarnog indeksa (HashSet).
+        // Provjera duplikata je i dalje prolazila kroz sve dosad dodane pacijente (O(n²)).
+        // HashSet<string> sa KorisnikID-evima daje provjeru u O(1).
+        public static List<KorisnikNaListi> IzracunajRedoslijed5(IList<KorisnikNaListi> lista, DateTime sada)
+        {
+            if (lista == null)
+                throw new Exception(PorukaNemaListe);
+
+            var jedinstveni = new List<KorisnikNaListi>(lista.Count);
+            var vidjeniPacijenti = new HashSet<string>();                     // ← TUNING
+            foreach (var k in lista)
+            {
+                if (k != null && vidjeniPacijenti.Add(k.KorisnikID))
+                    jedinstveni.Add(k);
+            }
+
+            var granica30 = sada.AddDays(-30);
+            var granica14 = sada.AddDays(-14);
+
+            var efektivni = new int[jedinstveni.Count];
+            for (int i = 0; i < jedinstveni.Count; i++)
+            {
+                int prioritet = (int)(jedinstveni[i].Korisnik?.Prioritet ?? Prioritet.Nizak);
+                var datum = jedinstveni[i].Datum;
+                if (datum < granica30)
+                    prioritet += 2;
+                else if (datum < granica14)
+                    prioritet += 1;
+                if (prioritet > (int)Prioritet.Visok)
+                    prioritet = (int)Prioritet.Visok;
+                efektivni[i] = prioritet;
+            }
+
+            bool bilaZamjena = true;
+            for (int i = 0; i < jedinstveni.Count - 1 && bilaZamjena; i++)
+            {
+                bilaZamjena = false;
+                for (int j = 0; j < jedinstveni.Count - 1 - i; j++)
+                {
+                    if (efektivni[j + 1] > efektivni[j]
+                        || (efektivni[j + 1] == efektivni[j] && jedinstveni[j + 1].Datum < jedinstveni[j].Datum))
+                    {
+                        (jedinstveni[j], jedinstveni[j + 1]) = (jedinstveni[j + 1], jedinstveni[j]);
+                        (efektivni[j], efektivni[j + 1]) = (efektivni[j + 1], efektivni[j]);
+                        bilaZamjena = true;
+                    }
+                }
+            }
+
+            return jedinstveni;
+        }
     }
 }
