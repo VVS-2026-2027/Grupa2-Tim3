@@ -425,32 +425,12 @@ namespace HealthZone.Controllers
         [AllowAnonymous]
         public async Task<IActionResult> GetMjesecZauzet(string doktorId, int godina, int mjesec)
         {
+            // Projekat 2 (Irhad): logika je izdvojena u ZauzetostMjeseca.JeMjesecZauzet.
             if (string.IsNullOrEmpty(doktorId))
                 return Json(new { zauzet = false });
 
-            int ukupnoSlotova = 7; // mora biti isto kao sviSlotovi.length u JS-u
-
-            // Broj radnih dana u tom mjesecu (pon–pet)
-            int radniDaniUMjesecu = 0;
-            var pocetak = new DateTime(godina, mjesec, 1);
-            var kraj = pocetak.AddMonths(1).AddDays(-1);
-
-            for (var d = pocetak; d <= kraj; d = d.AddDays(1))
-                if (d.DayOfWeek != DayOfWeek.Saturday && d.DayOfWeek != DayOfWeek.Sunday)
-                    radniDaniUMjesecu++;
-
             var svi = await _terminService.GetAllAsync();
-            var zauzetiDaniCount = svi
-                .Where(t =>
-                    t.DoktorID == doktorId &&
-                    t.Datum.Year == godina &&
-                    t.Datum.Month == mjesec &&
-                    t.Status != Status.Otkazan)
-                .GroupBy(t => t.Datum.Date)
-                .Count(g => g.Count() >= ukupnoSlotova);
-
-            // Smatra se da je mjesec zauzet ako su svi radni dani popunjeni
-            bool zauzet = zauzetiDaniCount >= radniDaniUMjesecu;
+            bool zauzet = ZauzetostMjeseca.JeMjesecZauzet(svi, doktorId, godina, mjesec);
             return Json(new { zauzet });
         }
 
