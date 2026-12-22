@@ -1,0 +1,70 @@
+using HealthZone.Models;
+
+namespace HealthZone.Services
+{
+    // ═══════════════════════════════════════════════════════════════════════════
+    // Projekat 2 – Ramiz Plančić: CODE TUNING metode IzracunajRedoslijed.
+    // Svaka tehnika je primijenjena na prethodnu verziju i sačuvana kao nova metoda sa rednim brojem.
+    // Sve verzije vraćaju isti redoslijed (ListaCekanjaRedoslijedTuningRegresijaTests).
+    // ═══════════════════════════════════════════════════════════════════════════
+    public partial class KorisnikNaListiService
+    {
+        // ─── VERZIJA 2 ───────────────────────────────────────────────────────
+        // Tehnika: TUNING PETLJI – minimiziranje rada unutar petlje (uz keširanje rezultata).
+        // V1 računa efektivni prioritet oba pacijenta u SVAKOM poređenju unutrašnje petlje,
+        // tj. ~n² puta. Ovdje se računa jednom po pacijentu u niz `efektivni`, a kod zamjene
+        // mjesta se zamjenjuju i vrijednosti u nizu.
+        public static List<KorisnikNaListi> IzracunajRedoslijed2(IList<KorisnikNaListi> lista, DateTime sada)
+        {
+            if (lista == null)
+                throw new Exception(PorukaNemaListe);
+
+            var jedinstveni = new List<KorisnikNaListi>();
+            foreach (var k in lista)
+            {
+                if (k == null)
+                    continue;
+
+                bool duplikat = false;
+                foreach (var j in jedinstveni)
+                {
+                    if (j.KorisnikID == k.KorisnikID)
+                        duplikat = true;
+                }
+
+                if (!duplikat)
+                    jedinstveni.Add(k);
+            }
+
+            // ← TUNING: efektivni prioritet jednom po pacijentu
+            var efektivni = new int[jedinstveni.Count];
+            for (int i = 0; i < jedinstveni.Count; i++)
+            {
+                int prioritet = (int)(jedinstveni[i].Korisnik?.Prioritet ?? Prioritet.Nizak);
+                double dana = (sada - jedinstveni[i].Datum).TotalDays;
+                if (dana > 30)
+                    prioritet += 2;
+                else if (dana > 14)
+                    prioritet += 1;
+                if (prioritet > (int)Prioritet.Visok)
+                    prioritet = (int)Prioritet.Visok;
+                efektivni[i] = prioritet;
+            }
+
+            for (int i = 0; i < jedinstveni.Count - 1; i++)
+            {
+                for (int j = 0; j < jedinstveni.Count - 1 - i; j++)
+                {
+                    if (efektivni[j + 1] > efektivni[j]
+                        || (efektivni[j + 1] == efektivni[j] && jedinstveni[j + 1].Datum < jedinstveni[j].Datum))
+                    {
+                        (jedinstveni[j], jedinstveni[j + 1]) = (jedinstveni[j + 1], jedinstveni[j]);
+                        (efektivni[j], efektivni[j + 1]) = (efektivni[j + 1], efektivni[j]);
+                    }
+                }
+            }
+
+            return jedinstveni;
+        }
+    }
+}

@@ -350,4 +350,88 @@
     </lista>
     <ocekivano>111,112</ocekivano>
   </scenarij>
+  <scenarij id="RG-01" grupa="RG" opis="tri unosa istog pacijenta (prekid traženja duplikata u V4)">
+    <lista>
+      <k id="120" korisnik="A" prioritet="Nizak" prije="3.00:00" />
+      <k id="121" korisnik="A" prioritet="Visok" prije="2.00:00" />
+      <k id="122" korisnik="A" prioritet="Srednji" prije="1.00:00" />
+      <k id="123" korisnik="B" prioritet="Srednji" prije="0.00:00" />
+    </lista>
+    <ocekivano>123,120</ocekivano>
+  </scenarij>
+  <scenarij id="RG-02" grupa="RG" opis="dugačka već sortirana lista (rani prekid sortiranja u V4)">
+    <lista>
+      <k id="124" korisnik="P00" prioritet="Visok" prije="12.00:00" />
+      <k id="125" korisnik="P01" prioritet="Visok" prije="11.00:00" />
+      <k id="126" korisnik="P02" prioritet="Visok" prije="10.00:00" />
+      <k id="127" korisnik="P03" prioritet="Visok" prije="9.00:00" />
+      <k id="128" korisnik="P04" prioritet="Srednji" prije="8.00:00" />
+      <k id="129" korisnik="P05" prioritet="Srednji" prije="7.00:00" />
+      <k id="130" korisnik="P06" prioritet="Srednji" prije="6.00:00" />
+      <k id="131" korisnik="P07" prioritet="Srednji" prije="5.00:00" />
+      <k id="132" korisnik="P08" prioritet="Nizak" prije="4.00:00" />
+      <k id="133" korisnik="P09" prioritet="Nizak" prije="3.00:00" />
+      <k id="134" korisnik="P10" prioritet="Nizak" prije="2.00:00" />
+      <k id="135" korisnik="P11" prioritet="Nizak" prije="1.00:00" />
+    </lista>
+    <ocekivano>124,125,126,127,128,129,130,131,132,133,134,135</ocekivano>
+  </scenarij>
+  <scenarij id="RG-03" grupa="RG" opis="obrnuto sortirana lista sa starenjem (keširani prioriteti se moraju zamijeniti zajedno)">
+    <lista>
+      <k id="136" korisnik="P00" prioritet="Nizak" prije="0.00:00" />
+      <k id="137" korisnik="P01" prioritet="Srednji" prije="4.00:00" />
+      <k id="138" korisnik="P02" prioritet="Visok" prije="8.00:00" />
+      <k id="139" korisnik="P03" prioritet="Nizak" prije="12.00:00" />
+      <k id="140" korisnik="P04" prioritet="Srednji" prije="16.00:00" />
+      <k id="141" korisnik="P05" prioritet="Visok" prije="20.00:00" />
+      <k id="142" korisnik="P06" prioritet="Nizak" prije="24.00:00" />
+      <k id="143" korisnik="P07" prioritet="Srednji" prije="28.00:00" />
+      <k id="144" korisnik="P08" prioritet="Visok" prije="32.00:00" />
+      <k id="145" korisnik="P09" prioritet="Nizak" prije="36.00:00" />
+    </lista>
+    <ocekivano>145,144,143,141,140,138,142,137,139,136</ocekivano>
+  </scenarij>
+  <scenarij id="RG-04" grupa="RG" opis="pacijent bez KorisnikID (null) dva puta – drugi se odbacuje">
+    <lista>
+      <k id="146" prioritet="Nizak" prije="2.00:00" />
+      <k id="147" korisnik="A" prioritet="Srednji" prije="1.00:00" />
+      <k id="148" prioritet="Visok" prije="0.00:00" />
+    </lista>
+    <ocekivano>147,146</ocekivano>
+  </scenarij>
+  <scenarij id="RG-05" grupa="RG" opis="pseudo-slučajna lista: 30 unosa, duplikati, null unosi, svi nivoi i starenje">
+    <lista>
+      <k id="149" korisnik="P17" prioritet="bezKorisnika" prije="41.03:00" />
+      <k id="150" korisnik="P20" prioritet="bezKorisnika" prije="26.18:30" />
+      <k id="151" korisnik="P19" prioritet="null" prije="15.00:00" />
+      <k id="152" korisnik="P04" prioritet="null" prije="0.21:30" />
+      <k id="153" korisnik="P07" prioritet="null" prije="16.11:30" />
+      <k id="154" korisnik="P17" prioritet="Nizak" prije="21.02:30" />
+      <k id="155" korisnik="P05" prioritet="bezKorisnika" prije="19.00:30" />
+      <k id="156" korisnik="P14" prioritet="Nizak" prije="25.18:30" />
+      <k id="157" korisnik="P14" prioritet="bezKorisnika" prije="38.15:30" />
+      <k id="158" korisnik="P09" prioritet="null" prije="36.15:00" />
+      <k id="159" korisnik="P05" prioritet="Nizak" prije="45.16:00" />
+      <k id="160" korisnik="P14" prioritet="null" prije="9.15:00" />
+      <k id="161" korisnik="P04" prioritet="null" prije="43.15:30" />
+      <k id="162" korisnik="P22" prioritet="Visok" prije="35.20:30" />
+      <k id="163" korisnik="P13" prioritet="null" prije="12.09:30" />
+      <k null="true" />
+      <k id="164" korisnik="P20" prioritet="null" prije="33.15:30" />
+      <k id="165" korisnik="P09" prioritet="null" prije="29.16:30" />
+      <k id="166" korisnik="P18" prioritet="Nizak" prije="18.10:30" />
+      <k id="167" korisnik="P04" prioritet="null" prije="44.22:30" />
+      <k id="168" korisnik="P06" prioritet="null" prije="30.02:30" />
+      <k id="169" korisnik="P12" prioritet="Nizak" prije="12.23:30" />
+      <k id="170" korisnik="P01" prioritet="Nizak" prije="0.14:00" />
+      <k id="171" korisnik="P07" prioritet="Srednji" prije="7.19:00" />
+      <k id="172" korisnik="P09" prioritet="Visok" prije="9.00:30" />
+      <k id="173" korisnik="P19" prioritet="null" prije="44.23:00" />
+      <k id="174" korisnik="P16" prioritet="bezKorisnika" prije="8.19:30" />
+      <k id="175" korisnik="P22" prioritet="Srednji" prije="8.18:30" />
+      <k id="176" korisnik="P13" prioritet="Srednji" prije="33.06:30" />
+      <k null="true" />
+    </lista>
+    <ocekivano>149,158,162,168,150,156,155,166,153,151,169,163,174,152,170</ocekivano>
+  </scenarij>
 </scenariji>

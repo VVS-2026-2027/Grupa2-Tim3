@@ -41,4 +41,7 @@ public class ListaCekanjaRedoslijedBenchmark
 
     [Benchmark(Baseline = true, Description = "V1 original")]
     public int V1() => KorisnikNaListiService.IzracunajRedoslijed(_lista, Sada).Count;
+
+    [Benchmark(Description = "V2 kesirani prioriteti")]
+    public int V2() => KorisnikNaListiService.IzracunajRedoslijed2(_lista, Sada).Count;
 }
