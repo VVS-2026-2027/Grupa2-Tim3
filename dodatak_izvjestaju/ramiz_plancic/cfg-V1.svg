@@ -1,0 +1,296 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1210 1830" width="1210" height="1830" role="img" aria-label="Kontrolni graf: IzracunajRedoslijed (V1)">
+<title>Kontrolni graf: IzracunajRedoslijed (V1)</title>
+<style>text{font-variant-ligatures:none;font-feature-settings:"liga" 0,"calt" 0}</style>
+<rect width="1210" height="1830" fill="#FFFFFF"/>
+<text x="40" y="52" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="24" font-weight="700" fill="#1F2933">Kontrolni graf: IzracunajRedoslijed (V1)</text>
+<text x="40" y="76" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="14" fill="#5B6572">KorisnikNaListiService · N = 35 čvorova, E = 51 grana</text>
+<rect x="396" y="286" width="540" height="560" rx="16" fill="#FFF7E8"/>
+<text class="cap" x="918" y="828" text-anchor="end" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="12.5" font-weight="650" fill="#92400E">foreach k: uklanjanje duplikata</text>
+<rect x="376" y="872" width="794" height="862" rx="16" fill="#FFF7E8"/>
+<text class="cap" x="394" y="1716" text-anchor="start" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="12.5" font-weight="650" fill="#92400E">for i: bubble sort</text>
+<rect x="612" y="888" width="540" height="828" rx="16" fill="#FDEBCB"/>
+<text class="cap" x="1134" y="1698" text-anchor="end" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="12.5" font-weight="650" fill="#92400E">for j: poređenje susjeda</text>
+<path class="edge" data-e="1-2" d="M279.0 170.0 L215.0 170.0" fill="none" stroke="#5B6572" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M206.5 170.0 L216.5 164.8 L216.5 175.2 Z" fill="#5B6572"/>
+<path class="edge" data-e="1-3" d="M300.0 191.0 L300.0 228.0" fill="none" stroke="#5B6572" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M300.0 236.5 L294.8 226.5 L305.2 226.5 Z" fill="#5B6572"/>
+<path class="edge" data-e="3-4" d="M300.0 279.0 L300.0 330.0" fill="none" stroke="#5B6572" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M300.0 338.5 L294.8 328.5 L305.2 328.5 Z" fill="#5B6572"/>
+<path class="edge" data-e="4-5" d="M321.0 360.0 L530.0 360.0" fill="none" stroke="#5B6572" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M538.5 360.0 L528.5 365.2 L528.5 354.8 Z" fill="#5B6572"/>
+<path class="edge" data-e="4-12" d="M300.0 381.0 L300.0 800.0" fill="none" stroke="#5B6572" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M300.0 808.5 L294.8 798.5 L305.2 798.5 Z" fill="#5B6572"/>
+<path class="edge" data-e="5-6" d="M560.0 381.0 L560.0 415.0" fill="none" stroke="#5B6572" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M560.0 423.5 L554.8 413.5 L565.2 413.5 Z" fill="#5B6572"/>
+<path class="edge" data-e="6-7" d="M560.0 466.0 L560.0 500.0" fill="none" stroke="#5B6572" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M560.0 508.5 L554.8 498.5 L565.2 498.5 Z" fill="#5B6572"/>
+<path class="edge" data-e="7-8" d="M581.0 530.0 L692.0 530.0" fill="none" stroke="#5B6572" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M700.5 530.0 L690.5 535.2 L690.5 524.8 Z" fill="#5B6572"/>
+<path class="edge" data-e="7-10" d="M560.0 551.0 L560.0 670.0" fill="none" stroke="#5B6572" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M560.0 678.5 L554.8 668.5 L565.2 668.5 Z" fill="#5B6572"/>
+<path class="edge" data-e="8-9" d="M722.0 551.0 L722.0 590.0" fill="none" stroke="#5B6572" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M722.0 598.5 L716.8 588.5 L727.2 588.5 Z" fill="#5B6572"/>
+<path class="edge" data-e="10-11" d="M560.0 721.0 L560.0 758.0" fill="none" stroke="#5B6572" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M560.0 766.5 L554.8 756.5 L565.2 756.5 Z" fill="#5B6572"/>
+<path class="edge" data-e="12-13" d="M300.0 851.0 L300.0 920.0" fill="none" stroke="#5B6572" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M300.0 928.5 L294.8 918.5 L305.2 918.5 Z" fill="#5B6572"/>
+<path class="edge" data-e="13-14" d="M321.0 950.0 L402.0 950.0" fill="none" stroke="#5B6572" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M410.5 950.0 L400.5 955.2 L400.5 944.8 Z" fill="#5B6572"/>
+<path class="edge" data-e="13-34" d="M300.0 971.0 L300.0 1610.0" fill="none" stroke="#5B6572" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M300.0 1618.5 L294.8 1608.5 L305.2 1608.5 Z" fill="#5B6572"/>
+<path class="edge" data-e="14-15" d="M453.0 950.0 L530.0 950.0" fill="none" stroke="#5B6572" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M538.5 950.0 L528.5 955.2 L528.5 944.8 Z" fill="#5B6572"/>
+<path class="edge" data-e="15-16" d="M581.0 950.0 L740.0 950.0" fill="none" stroke="#5B6572" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M748.5 950.0 L738.5 955.2 L738.5 944.8 Z" fill="#5B6572"/>
+<path class="edge" data-e="15-33" d="M543.8 963.4 L455.1 1036.9" fill="none" stroke="#5B6572" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M448.6 1042.3 L452.9 1031.9 L459.6 1039.9 Z" fill="#5B6572"/>
+<path class="edge" data-e="16-17" d="M791.0 950.0 L966.0 950.0" fill="none" stroke="#5B6572" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M974.5 950.0 L964.5 955.2 L964.5 944.8 Z" fill="#5B6572"/>
+<path class="edge" data-e="16-18" d="M770.0 971.0 L770.0 1000.0" fill="none" stroke="#5B6572" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M770.0 1008.5 L764.8 998.5 L775.2 998.5 Z" fill="#5B6572"/>
+<path class="edge" data-e="18-19" d="M791.0 1030.0 L870.0 1030.0" fill="none" stroke="#5B6572" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M878.5 1030.0 L868.5 1035.2 L868.5 1024.8 Z" fill="#5B6572"/>
+<path class="edge" data-e="18-20" d="M770.0 1051.0 L770.0 1080.0" fill="none" stroke="#5B6572" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M770.0 1088.5 L764.8 1078.5 L775.2 1078.5 Z" fill="#5B6572"/>
+<path class="edge" data-e="19-20" d="M882.1 1041.0 L795.5 1094.3" fill="none" stroke="#5B6572" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M788.3 1098.7 L794.1 1089.1 L799.6 1097.9 Z" fill="#5B6572"/>
+<path class="edge" data-e="17-20" d="M996.0 971.0 L996.0 1049.6 Q996.0 1063.6 982.3 1066.4 L799.4 1104.0" fill="none" stroke="#5B6572" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M791.1 1105.7 L799.8 1098.6 L801.9 1108.8 Z" fill="#5B6572"/>
+<path class="edge" data-e="20-21" d="M790.1 1116.2 L871.3 1141.2" fill="none" stroke="#5B6572" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M879.5 1143.7 L868.4 1145.7 L871.4 1135.8 Z" fill="#5B6572"/>
+<path class="edge" data-e="20-22" d="M770.0 1131.0 L770.0 1160.0" fill="none" stroke="#5B6572" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M770.0 1168.5 L764.8 1158.5 L775.2 1158.5 Z" fill="#5B6572"/>
+<path class="edge" data-e="21-22" d="M879.9 1156.2 L798.7 1181.2" fill="none" stroke="#5B6572" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M790.5 1183.7 L798.6 1175.8 L801.6 1185.7 Z" fill="#5B6572"/>
+<path class="edge" data-e="22-23" d="M791.0 1190.0 L966.0 1190.0" fill="none" stroke="#5B6572" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M974.5 1190.0 L964.5 1195.2 L964.5 1184.8 Z" fill="#5B6572"/>
+<path class="edge" data-e="22-24" d="M770.0 1211.0 L770.0 1240.0" fill="none" stroke="#5B6572" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M770.0 1248.5 L764.8 1238.5 L775.2 1238.5 Z" fill="#5B6572"/>
+<path class="edge" data-e="24-25" d="M791.0 1270.0 L870.0 1270.0" fill="none" stroke="#5B6572" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M878.5 1270.0 L868.5 1275.2 L868.5 1264.8 Z" fill="#5B6572"/>
+<path class="edge" data-e="24-26" d="M770.0 1291.0 L770.0 1320.0" fill="none" stroke="#5B6572" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M770.0 1328.5 L764.8 1318.5 L775.2 1318.5 Z" fill="#5B6572"/>
+<path class="edge" data-e="25-26" d="M882.1 1281.0 L795.5 1334.3" fill="none" stroke="#5B6572" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M788.3 1338.7 L794.1 1329.1 L799.6 1337.9 Z" fill="#5B6572"/>
+<path class="edge" data-e="23-26" d="M996.0 1211.0 L996.0 1289.6 Q996.0 1303.6 982.3 1306.4 L799.4 1344.0" fill="none" stroke="#5B6572" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M791.1 1345.7 L799.8 1338.6 L801.9 1348.8 Z" fill="#5B6572"/>
+<path class="edge" data-e="26-27" d="M790.1 1356.2 L871.3 1381.2" fill="none" stroke="#5B6572" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M879.5 1383.7 L868.4 1385.7 L871.4 1375.8 Z" fill="#5B6572"/>
+<path class="edge" data-e="26-28" d="M770.0 1371.0 L770.0 1400.0" fill="none" stroke="#5B6572" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M770.0 1408.5 L764.8 1398.5 L775.2 1398.5 Z" fill="#5B6572"/>
+<path class="edge" data-e="27-28" d="M879.9 1396.2 L798.7 1421.2" fill="none" stroke="#5B6572" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M790.5 1423.7 L798.6 1415.8 L801.6 1425.7 Z" fill="#5B6572"/>
+<path class="edge" data-e="28-31" d="M791.0 1430.0 L962.0 1430.0 Q976.0 1430.0 976.0 1444.0 L976.0 1560.0" fill="none" stroke="#5B6572" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M976.0 1568.5 L970.8 1558.5 L981.2 1558.5 Z" fill="#5B6572"/>
+<path class="edge" data-e="28-29" d="M770.0 1451.0 L770.0 1480.0" fill="none" stroke="#5B6572" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M770.0 1488.5 L764.8 1478.5 L775.2 1478.5 Z" fill="#5B6572"/>
+<path class="edge" data-e="29-32" d="M749.0 1510.0 L688.0 1510.0 Q674.0 1510.0 674.0 1524.0 L674.0 1656.0 Q674.0 1670.0 688.0 1670.0 L740.0 1670.0" fill="none" stroke="#5B6572" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M748.5 1670.0 L738.5 1675.2 L738.5 1664.8 Z" fill="#5B6572"/>
+<path class="edge" data-e="29-30" d="M770.0 1531.0 L770.0 1560.0" fill="none" stroke="#5B6572" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M770.0 1568.5 L764.8 1558.5 L775.2 1558.5 Z" fill="#5B6572"/>
+<path class="edge" data-e="30-31" d="M791.0 1590.0 L946.0 1590.0" fill="none" stroke="#5B6572" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M954.5 1590.0 L944.5 1595.2 L944.5 1584.8 Z" fill="#5B6572"/>
+<path class="edge" data-e="30-32" d="M770.0 1611.0 L770.0 1640.0" fill="none" stroke="#5B6572" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M770.0 1648.5 L764.8 1638.5 L775.2 1638.5 Z" fill="#5B6572"/>
+<path class="edge" data-e="31-32" d="M956.4 1597.6 L798.0 1659.1" fill="none" stroke="#5B6572" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M790.0 1662.2 L797.5 1653.7 L801.2 1663.4 Z" fill="#5B6572"/>
+<path class="edge" data-e="34-35" d="M300.0 1661.0 L300.0 1721.5" fill="none" stroke="#5B6572" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M300.0 1730.0 L294.8 1720.0 L305.2 1720.0 Z" fill="#5B6572"/>
+<path class="edge" data-e="2-35" d="M164.0 170.0 L94.0 170.0 Q80.0 170.0 80.0 184.0 L80.0 1742.0 Q80.0 1756.0 94.0 1756.0 L265.5 1756.0" fill="none" stroke="#C2453A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M274.0 1756.0 L264.0 1761.2 L264.0 1750.8 Z" fill="#C2453A"/>
+<path class="edge" data-e="5-4" d="M581.0 360.0 L898.0 360.0 Q912.0 360.0 912.0 346.0 L912.0 320.0 Q912.0 306.0 898.0 306.0 L402.0 306.0 Q388.0 306.0 376.1 313.3 L325.6 344.3" fill="none" stroke="#B45309" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M318.3 348.8 L324.1 339.1 L329.6 348.0 Z" fill="#B45309"/>
+<path class="edge" data-e="8-7" d="M704.7 518.1 L652.5 482.0 Q641.0 474.0 629.5 482.0 L584.7 512.9" fill="none" stroke="#B45309" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M577.7 517.8 L583.0 507.8 L588.9 516.4 Z" fill="#B45309"/>
+<path class="edge" data-e="9-7" d="M701.6 615.0 L654.6 603.4 Q641.0 600.0 630.4 590.8 L582.7 549.6" fill="none" stroke="#B45309" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M576.3 544.1 L587.2 546.7 L580.4 554.5 Z" fill="#B45309"/>
+<path class="edge" data-e="10-4" d="M581.0 700.0 L898.0 700.0 Q912.0 700.0 912.0 686.0 L912.0 320.0 Q912.0 306.0 898.0 306.0 L402.0 306.0 Q388.0 306.0 376.1 313.3 L325.6 344.3" fill="none" stroke="#B45309" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M318.3 348.8 L324.1 339.1 L329.6 348.0 Z" fill="#B45309"/>
+<path class="edge" data-e="11-4" d="M581.0 788.0 L898.0 788.0 Q912.0 788.0 912.0 774.0 L912.0 320.0 Q912.0 306.0 898.0 306.0 L402.0 306.0 Q388.0 306.0 376.1 313.3 L325.6 344.3" fill="none" stroke="#B45309" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M318.3 348.8 L324.1 339.1 L329.6 348.0 Z" fill="#B45309"/>
+<path class="edge" data-e="33-13" d="M415.6 1042.9 L323.4 968.8" fill="none" stroke="#B45309" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M316.8 963.5 L327.8 965.7 L321.3 973.8 Z" fill="#B45309"/>
+<path class="edge" data-e="32-15" d="M791.0 1670.0 L1118.0 1670.0 Q1132.0 1670.0 1132.0 1656.0 L1132.0 916.0 Q1132.0 902.0 1118.0 902.0 L640.0 902.0 Q626.0 902.0 614.7 910.2 L584.3 932.4" fill="none" stroke="#B45309" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M577.4 937.4 L582.4 927.3 L588.5 935.7 Z" fill="#B45309"/>
+<path d="M300 120 L300 141" stroke="#5B6572" stroke-width="2" stroke-linecap="round"/><path d="M300 148.5 l-5.2 -10 h10.4 Z" fill="#5B6572"/>
+<circle class="node" data-n="1" cx="300" cy="170" r="20" fill="#DCE9FF" stroke="#2457A6" stroke-width="2"/>
+<text x="300" y="175.3" text-anchor="middle" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="15" font-weight="700" fill="#143A73">1</text>
+<circle class="node" data-n="2" cx="185" cy="170" r="20" fill="#FDE4E1" stroke="#B42318" stroke-width="2"/>
+<text x="185" y="175.3" text-anchor="middle" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="15" font-weight="700" fill="#8A1C13">2</text>
+<circle class="node" data-n="3" cx="300" cy="258" r="20" fill="#FFFFFF" stroke="#5B6572" stroke-width="2"/>
+<text x="300" y="263.3" text-anchor="middle" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="15" font-weight="700" fill="#1F2933">3</text>
+<circle class="node" data-n="4" cx="300" cy="360" r="20" fill="#DCE9FF" stroke="#2457A6" stroke-width="2"/>
+<text x="300" y="365.3" text-anchor="middle" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="15" font-weight="700" fill="#143A73">4</text>
+<circle class="node" data-n="5" cx="560" cy="360" r="20" fill="#DCE9FF" stroke="#2457A6" stroke-width="2"/>
+<text x="560" y="365.3" text-anchor="middle" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="15" font-weight="700" fill="#143A73">5</text>
+<circle class="node" data-n="6" cx="560" cy="445" r="20" fill="#FFFFFF" stroke="#5B6572" stroke-width="2"/>
+<text x="560" y="450.3" text-anchor="middle" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="15" font-weight="700" fill="#1F2933">6</text>
+<circle class="node" data-n="7" cx="560" cy="530" r="20" fill="#DCE9FF" stroke="#2457A6" stroke-width="2"/>
+<text x="560" y="535.3" text-anchor="middle" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="15" font-weight="700" fill="#143A73">7</text>
+<circle class="node" data-n="8" cx="722" cy="530" r="20" fill="#DCE9FF" stroke="#2457A6" stroke-width="2"/>
+<text x="722" y="535.3" text-anchor="middle" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="15" font-weight="700" fill="#143A73">8</text>
+<circle class="node" data-n="9" cx="722" cy="620" r="20" fill="#FFFFFF" stroke="#5B6572" stroke-width="2"/>
+<text x="722" y="625.3" text-anchor="middle" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="15" font-weight="700" fill="#1F2933">9</text>
+<circle class="node" data-n="10" cx="560" cy="700" r="20" fill="#DCE9FF" stroke="#2457A6" stroke-width="2"/>
+<text x="560" y="705.3" text-anchor="middle" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="15" font-weight="700" fill="#143A73">10</text>
+<circle class="node" data-n="11" cx="560" cy="788" r="20" fill="#FFFFFF" stroke="#5B6572" stroke-width="2"/>
+<text x="560" y="793.3" text-anchor="middle" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="15" font-weight="700" fill="#1F2933">11</text>
+<circle class="node" data-n="12" cx="300" cy="830" r="20" fill="#FFFFFF" stroke="#5B6572" stroke-width="2"/>
+<text x="300" y="835.3" text-anchor="middle" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="15" font-weight="700" fill="#1F2933">12</text>
+<circle class="node" data-n="13" cx="300" cy="950" r="20" fill="#DCE9FF" stroke="#2457A6" stroke-width="2"/>
+<text x="300" y="955.3" text-anchor="middle" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="15" font-weight="700" fill="#143A73">13</text>
+<circle class="node" data-n="14" cx="432" cy="950" r="20" fill="#FFFFFF" stroke="#5B6572" stroke-width="2"/>
+<text x="432" y="955.3" text-anchor="middle" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="15" font-weight="700" fill="#1F2933">14</text>
+<circle class="node" data-n="15" cx="560" cy="950" r="20" fill="#DCE9FF" stroke="#2457A6" stroke-width="2"/>
+<text x="560" y="955.3" text-anchor="middle" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="15" font-weight="700" fill="#143A73">15</text>
+<circle class="node" data-n="33" cx="432" cy="1056" r="20" fill="#FFFFFF" stroke="#5B6572" stroke-width="2"/>
+<text x="432" y="1061.3" text-anchor="middle" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="15" font-weight="700" fill="#1F2933">33</text>
+<circle class="node" data-n="16" cx="770" cy="950" r="20" fill="#DCE9FF" stroke="#2457A6" stroke-width="2"/>
+<text x="770" y="955.3" text-anchor="middle" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="15" font-weight="700" fill="#143A73">16</text>
+<circle class="node" data-n="18" cx="770" cy="1030" r="20" fill="#DCE9FF" stroke="#2457A6" stroke-width="2"/>
+<text x="770" y="1035.3" text-anchor="middle" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="15" font-weight="700" fill="#143A73">18</text>
+<circle class="node" data-n="20" cx="770" cy="1110" r="20" fill="#DCE9FF" stroke="#2457A6" stroke-width="2"/>
+<text x="770" y="1115.3" text-anchor="middle" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="15" font-weight="700" fill="#143A73">20</text>
+<circle class="node" data-n="22" cx="770" cy="1190" r="20" fill="#DCE9FF" stroke="#2457A6" stroke-width="2"/>
+<text x="770" y="1195.3" text-anchor="middle" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="15" font-weight="700" fill="#143A73">22</text>
+<circle class="node" data-n="24" cx="770" cy="1270" r="20" fill="#DCE9FF" stroke="#2457A6" stroke-width="2"/>
+<text x="770" y="1275.3" text-anchor="middle" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="15" font-weight="700" fill="#143A73">24</text>
+<circle class="node" data-n="26" cx="770" cy="1350" r="20" fill="#DCE9FF" stroke="#2457A6" stroke-width="2"/>
+<text x="770" y="1355.3" text-anchor="middle" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="15" font-weight="700" fill="#143A73">26</text>
+<circle class="node" data-n="17" cx="996" cy="950" r="20" fill="#FFFFFF" stroke="#5B6572" stroke-width="2"/>
+<text x="996" y="955.3" text-anchor="middle" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="15" font-weight="700" fill="#1F2933">17</text>
+<circle class="node" data-n="19" cx="900" cy="1030" r="20" fill="#FFFFFF" stroke="#5B6572" stroke-width="2"/>
+<text x="900" y="1035.3" text-anchor="middle" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="15" font-weight="700" fill="#1F2933">19</text>
+<circle class="node" data-n="21" cx="900" cy="1150.0" r="20" fill="#FFFFFF" stroke="#5B6572" stroke-width="2"/>
+<text x="900" y="1155.3" text-anchor="middle" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="15" font-weight="700" fill="#1F2933">21</text>
+<circle class="node" data-n="23" cx="996" cy="1190" r="20" fill="#FFFFFF" stroke="#5B6572" stroke-width="2"/>
+<text x="996" y="1195.3" text-anchor="middle" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="15" font-weight="700" fill="#1F2933">23</text>
+<circle class="node" data-n="25" cx="900" cy="1270" r="20" fill="#FFFFFF" stroke="#5B6572" stroke-width="2"/>
+<text x="900" y="1275.3" text-anchor="middle" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="15" font-weight="700" fill="#1F2933">25</text>
+<circle class="node" data-n="27" cx="900" cy="1390.0" r="20" fill="#FFFFFF" stroke="#5B6572" stroke-width="2"/>
+<text x="900" y="1395.3" text-anchor="middle" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="15" font-weight="700" fill="#1F2933">27</text>
+<circle class="node" data-n="28" cx="770" cy="1430" r="20" fill="#DCE9FF" stroke="#2457A6" stroke-width="2"/>
+<text x="770" y="1435.3" text-anchor="middle" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="15" font-weight="700" fill="#143A73">28</text>
+<circle class="node" data-n="29" cx="770" cy="1510" r="20" fill="#DCE9FF" stroke="#2457A6" stroke-width="2"/>
+<text x="770" y="1515.3" text-anchor="middle" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="15" font-weight="700" fill="#143A73">29</text>
+<circle class="node" data-n="30" cx="770" cy="1590" r="20" fill="#DCE9FF" stroke="#2457A6" stroke-width="2"/>
+<text x="770" y="1595.3" text-anchor="middle" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="15" font-weight="700" fill="#143A73">30</text>
+<circle class="node" data-n="31" cx="976" cy="1590" r="20" fill="#FFFFFF" stroke="#5B6572" stroke-width="2"/>
+<text x="976" y="1595.3" text-anchor="middle" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="15" font-weight="700" fill="#1F2933">31</text>
+<circle class="node" data-n="32" cx="770" cy="1670" r="20" fill="#FFFFFF" stroke="#5B6572" stroke-width="2"/>
+<text x="770" y="1675.3" text-anchor="middle" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="15" font-weight="700" fill="#1F2933">32</text>
+<circle class="node" data-n="34" cx="300" cy="1640" r="20" fill="#FFFFFF" stroke="#5B6572" stroke-width="2"/>
+<text x="300" y="1645.3" text-anchor="middle" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="15" font-weight="700" fill="#1F2933">34</text>
+<circle cx="300" cy="1756" r="24.5" fill="#FFFFFF" stroke="#1F2933" stroke-width="1.8"/>
+<circle class="node" data-n="35" cx="300" cy="1756" r="20" fill="#1F2933" stroke="#1F2933" stroke-width="2"/>
+<text x="300" y="1761.3" text-anchor="middle" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="15" font-weight="700" fill="#FFFFFF">35</text>
+<text class="tf" data-e="1-2" x="265.0" y="163.6" text-anchor="middle" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="13" font-weight="700" fill="#1B6E3C">T</text>
+<text class="tf" data-e="1-3" x="311.0" y="209.6" text-anchor="middle" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="13" font-weight="700" fill="#6B7280">F</text>
+<text class="tf" data-e="4-5" x="342.0" y="378.6" text-anchor="middle" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="13" font-weight="700" fill="#1B6E3C">T</text>
+<text class="tf" data-e="4-12" x="311.0" y="399.6" text-anchor="middle" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="13" font-weight="700" fill="#6B7280">F</text>
+<text class="tf" data-e="5-4" x="596.0" y="377.6" text-anchor="middle" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="13" font-weight="700" fill="#1B6E3C">T</text>
+<text class="tf" data-e="5-6" x="549.0" y="399.6" text-anchor="middle" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="13" font-weight="700" fill="#6B7280">F</text>
+<text class="tf" data-e="7-8" x="598.0" y="546.6" text-anchor="middle" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="13" font-weight="700" fill="#1B6E3C">T</text>
+<text class="tf" data-e="7-10" x="549.0" y="569.6" text-anchor="middle" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="13" font-weight="700" fill="#6B7280">F</text>
+<text class="tf" data-e="8-7" x="688.0" y="498.6" text-anchor="middle" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="13" font-weight="700" fill="#6B7280">F</text>
+<text class="tf" data-e="8-9" x="733.0" y="569.6" text-anchor="middle" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="13" font-weight="700" fill="#1B6E3C">T</text>
+<text class="tf" data-e="10-11" x="549.0" y="739.6" text-anchor="middle" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="13" font-weight="700" fill="#1B6E3C">T</text>
+<text class="tf" data-e="10-4" x="596.0" y="717.6" text-anchor="middle" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="13" font-weight="700" fill="#6B7280">F</text>
+<text class="tf" data-e="13-14" x="336.0" y="941.6" text-anchor="middle" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="13" font-weight="700" fill="#1B6E3C">T</text>
+<text class="tf" data-e="13-34" x="289.0" y="989.6" text-anchor="middle" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="13" font-weight="700" fill="#6B7280">F</text>
+<text class="tf" data-e="15-16" x="598.0" y="941.6" text-anchor="middle" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="13" font-weight="700" fill="#1B6E3C">T</text>
+<text class="tf" data-e="15-33" x="516.0" y="972.6" text-anchor="middle" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="13" font-weight="700" fill="#6B7280">F</text>
+<text class="tf" data-e="16-17" x="808.0" y="942.6" text-anchor="middle" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="13" font-weight="700" fill="#1B6E3C">T</text>
+<text class="tf" data-e="16-18" x="759.0" y="989.6" text-anchor="middle" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="13" font-weight="700" fill="#6B7280">F</text>
+<text class="tf" data-e="18-19" x="808.0" y="1022.6" text-anchor="middle" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="13" font-weight="700" fill="#1B6E3C">T</text>
+<text class="tf" data-e="18-20" x="759.0" y="1069.6" text-anchor="middle" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="13" font-weight="700" fill="#6B7280">F</text>
+<text class="tf" data-e="20-21" x="848.0" y="1121.6" text-anchor="middle" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="13" font-weight="700" fill="#1B6E3C">T</text>
+<text class="tf" data-e="20-22" x="759.0" y="1149.6" text-anchor="middle" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="13" font-weight="700" fill="#6B7280">F</text>
+<text class="tf" data-e="22-23" x="808.0" y="1207.6" text-anchor="middle" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="13" font-weight="700" fill="#1B6E3C">T</text>
+<text class="tf" data-e="22-24" x="759.0" y="1229.6" text-anchor="middle" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="13" font-weight="700" fill="#6B7280">F</text>
+<text class="tf" data-e="24-25" x="808.0" y="1262.6" text-anchor="middle" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="13" font-weight="700" fill="#1B6E3C">T</text>
+<text class="tf" data-e="24-26" x="759.0" y="1309.6" text-anchor="middle" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="13" font-weight="700" fill="#6B7280">F</text>
+<text class="tf" data-e="26-27" x="848.0" y="1361.6" text-anchor="middle" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="13" font-weight="700" fill="#1B6E3C">T</text>
+<text class="tf" data-e="26-28" x="759.0" y="1389.6" text-anchor="middle" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="13" font-weight="700" fill="#6B7280">F</text>
+<text class="tf" data-e="28-31" x="808.0" y="1447.6" text-anchor="middle" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="13" font-weight="700" fill="#1B6E3C">T</text>
+<text class="tf" data-e="28-29" x="759.0" y="1469.6" text-anchor="middle" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="13" font-weight="700" fill="#6B7280">F</text>
+<text class="tf" data-e="29-32" x="732.0" y="1527.6" text-anchor="middle" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="13" font-weight="700" fill="#6B7280">F</text>
+<text class="tf" data-e="29-30" x="781.0" y="1549.6" text-anchor="middle" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="13" font-weight="700" fill="#1B6E3C">T</text>
+<text class="tf" data-e="30-31" x="808.0" y="1607.6" text-anchor="middle" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="13" font-weight="700" fill="#1B6E3C">T</text>
+<text class="tf" data-e="30-32" x="781.0" y="1629.6" text-anchor="middle" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="13" font-weight="700" fill="#6B7280">F</text>
+<text class="cap" data-c="1" text-anchor="start" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="12.5" font-weight="500" fill="#143A73"><tspan x="331.0" y="174.4">lista == null</tspan></text>
+<text class="cap" data-c="2" text-anchor="middle" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="12.5" font-weight="500" fill="#8A1C13"><tspan x="185.0" y="211.0">throw</tspan></text>
+<text class="cap" data-c="3" text-anchor="start" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="12.5" font-weight="500" fill="#3C4550"><tspan x="331.0" y="262.4">jedinstveni = []</tspan></text>
+<text class="cap" data-c="4" text-anchor="end" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="12.5" font-weight="500" fill="#143A73"><tspan x="269.0" y="356.1">foreach k:</tspan><tspan x="269.0" y="372.6">ima sljedećeg?</tspan></text>
+<text class="cap" data-c="5" text-anchor="start" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="12.5" font-weight="500" fill="#143A73"><tspan x="591.0" y="350.4">k == null</tspan></text>
+<text class="cap" data-c="6" text-anchor="start" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="12.5" font-weight="500" fill="#3C4550"><tspan x="591.0" y="449.4">duplikat = false</tspan></text>
+<text class="cap" data-c="7" text-anchor="end" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="12.5" font-weight="500" fill="#143A73"><tspan x="529.0" y="526.1">foreach j:</tspan><tspan x="529.0" y="542.6">ima sljedećeg?</tspan></text>
+<text class="cap" data-c="8" text-anchor="start" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="12.5" font-weight="500" fill="#143A73"><tspan x="753.0" y="526.1">j.KorisnikID ==</tspan><tspan x="753.0" y="542.6">k.KorisnikID</tspan></text>
+<text class="cap" data-c="9" text-anchor="start" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="12.5" font-weight="500" fill="#3C4550"><tspan x="753.0" y="624.4">duplikat = true</tspan></text>
+<text class="cap" data-c="10" text-anchor="start" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="12.5" font-weight="500" fill="#143A73"><tspan x="591.0" y="690.4">!duplikat</tspan></text>
+<text class="cap" data-c="11" text-anchor="end" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="12.5" font-weight="500" fill="#3C4550"><tspan x="529.0" y="784.1">jedinstveni</tspan><tspan x="529.0" y="800.6">.Add(k)</tspan></text>
+<text class="cap" data-c="12" text-anchor="end" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="12.5" font-weight="500" fill="#3C4550"><tspan x="269.0" y="834.4">i = 0</tspan></text>
+<text class="cap" data-c="13" text-anchor="end" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="12.5" font-weight="500" fill="#143A73"><tspan x="269.0" y="954.4">i &lt; n - 1</tspan></text>
+<text class="cap" data-c="14" text-anchor="middle" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="12.5" font-weight="500" fill="#3C4550"><tspan x="432.0" y="924.0">j = 0</tspan></text>
+<text class="cap" data-c="15" text-anchor="middle" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="12.5" font-weight="500" fill="#143A73"><tspan x="566.0" y="991.0">j &lt; n-1-i</tspan></text>
+<text class="cap" data-c="33" text-anchor="middle" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="12.5" font-weight="500" fill="#3C4550"><tspan x="432.0" y="1097.0">i++</tspan></text>
+<text class="cap" data-c="16" text-anchor="end" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="12.5" font-weight="500" fill="#143A73"><tspan x="739.0" y="940.4">danaA &gt; 30</tspan></text>
+<text class="cap" data-c="18" text-anchor="end" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="12.5" font-weight="500" fill="#143A73"><tspan x="739.0" y="1034.4">danaA &gt; 14</tspan></text>
+<text class="cap" data-c="20" text-anchor="end" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="12.5" font-weight="500" fill="#143A73"><tspan x="739.0" y="1114.4">priorA &gt; Visok</tspan></text>
+<text class="cap" data-c="22" text-anchor="end" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="12.5" font-weight="500" fill="#143A73"><tspan x="739.0" y="1194.4">danaB &gt; 30</tspan></text>
+<text class="cap" data-c="24" text-anchor="end" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="12.5" font-weight="500" fill="#143A73"><tspan x="739.0" y="1274.4">danaB &gt; 14</tspan></text>
+<text class="cap" data-c="26" text-anchor="end" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="12.5" font-weight="500" fill="#143A73"><tspan x="739.0" y="1354.4">priorB &gt; Visok</tspan></text>
+<text class="cap" data-c="17" text-anchor="start" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="12.5" font-weight="500" fill="#3C4550"><tspan x="1027.0" y="954.4">priorA += 2</tspan></text>
+<text class="cap" data-c="19" text-anchor="start" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="12.5" font-weight="500" fill="#3C4550"><tspan x="926.0" y="1034.4">+= 1</tspan></text>
+<text class="cap" data-c="21" text-anchor="start" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="12.5" font-weight="500" fill="#3C4550"><tspan x="931.0" y="1154.4">priorA = Visok</tspan></text>
+<text class="cap" data-c="23" text-anchor="start" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="12.5" font-weight="500" fill="#3C4550"><tspan x="1027.0" y="1194.4">priorB += 2</tspan></text>
+<text class="cap" data-c="25" text-anchor="start" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="12.5" font-weight="500" fill="#3C4550"><tspan x="926.0" y="1274.4">+= 1</tspan></text>
+<text class="cap" data-c="27" text-anchor="start" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="12.5" font-weight="500" fill="#3C4550"><tspan x="931.0" y="1394.4">priorB = Visok</tspan></text>
+<text class="cap" data-c="28" text-anchor="end" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="12.5" font-weight="500" fill="#143A73"><tspan x="739.0" y="1434.4">priorB &gt; priorA</tspan></text>
+<text class="cap" data-c="29" text-anchor="end" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="12.5" font-weight="500" fill="#143A73"><tspan x="739.0" y="1500.4">priorB == priorA</tspan></text>
+<text class="cap" data-c="30" text-anchor="start" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="12.5" font-weight="500" fill="#143A73"><tspan x="801.0" y="1580.4">b.Datum &lt; a.Datum</tspan></text>
+<text class="cap" data-c="31" text-anchor="start" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="12.5" font-weight="500" fill="#3C4550"><tspan x="1007.0" y="1586.1">zamijeni</tspan><tspan x="1007.0" y="1602.6">a i b</tspan></text>
+<text class="cap" data-c="32" text-anchor="middle" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="12.5" font-weight="500" fill="#3C4550"><tspan x="770.0" y="1711.0">j++</tspan></text>
+<text class="cap" data-c="34" text-anchor="end" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="12.5" font-weight="500" fill="#3C4550"><tspan x="269.0" y="1636.1">return</tspan><tspan x="269.0" y="1652.6">jedinstveni</tspan></text>
+<text class="cap" data-c="35" text-anchor="start" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="12.5" font-weight="500" fill="#3C4550"><tspan x="336.0" y="1760.4">kraj</tspan></text>
+<g class="reg" data-r="R1"><rect x="164.0" y="689.5" width="32" height="21" rx="10.5" fill="#E4F4EA" stroke="#2E8B57" stroke-width="1.2"/><text x="180" y="704.6" text-anchor="middle" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="12.5" font-weight="700" fill="#1B5E3A">R1</text></g>
+<g class="reg" data-r="R2"><rect x="744.0" y="323.5" width="32" height="21" rx="10.5" fill="#E4F4EA" stroke="#2E8B57" stroke-width="1.2"/><text x="760" y="338.6" text-anchor="middle" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="12.5" font-weight="700" fill="#1B5E3A">R2</text></g>
+<g class="reg" data-r="R3"><rect x="834.0" y="434.5" width="32" height="21" rx="10.5" fill="#E4F4EA" stroke="#2E8B57" stroke-width="1.2"/><text x="850" y="449.6" text-anchor="middle" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="12.5" font-weight="700" fill="#1B5E3A">R3</text></g>
+<g class="reg" data-r="R4"><rect x="625.0" y="495.5" width="32" height="21" rx="10.5" fill="#E4F4EA" stroke="#2E8B57" stroke-width="1.2"/><text x="641" y="510.6" text-anchor="middle" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="12.5" font-weight="700" fill="#1B5E3A">R4</text></g>
+<g class="reg" data-r="R5"><rect x="656.0" y="555.5" width="32" height="21" rx="10.5" fill="#E4F4EA" stroke="#2E8B57" stroke-width="1.2"/><text x="672" y="570.6" text-anchor="middle" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="12.5" font-weight="700" fill="#1B5E3A">R5</text></g>
+<g class="reg" data-r="R6"><rect x="744.0" y="733.5" width="32" height="21" rx="10.5" fill="#E4F4EA" stroke="#2E8B57" stroke-width="1.2"/><text x="760" y="748.6" text-anchor="middle" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="12.5" font-weight="700" fill="#1B5E3A">R6</text></g>
+<g class="reg" data-r="R7"><rect x="416.0" y="991.5" width="32" height="21" rx="10.5" fill="#E4F4EA" stroke="#2E8B57" stroke-width="1.2"/><text x="432" y="1006.6" text-anchor="middle" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="12.5" font-weight="700" fill="#1B5E3A">R7</text></g>
+<g class="reg" data-r="R8"><rect x="1060.0" y="1245.5" width="32" height="21" rx="10.5" fill="#E4F4EA" stroke="#2E8B57" stroke-width="1.2"/><text x="1076" y="1260.6" text-anchor="middle" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="12.5" font-weight="700" fill="#1B5E3A">R8</text></g>
+<g class="reg" data-r="R9"><rect x="884.0" y="975.5" width="32" height="21" rx="10.5" fill="#E4F4EA" stroke="#2E8B57" stroke-width="1.2"/><text x="900" y="990.6" text-anchor="middle" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="12.5" font-weight="700" fill="#1B5E3A">R9</text></g>
+<g class="reg" data-r="R10"><rect x="797.0" y="1046.5" width="38" height="21" rx="10.5" fill="#E4F4EA" stroke="#2E8B57" stroke-width="1.2"/><text x="816" y="1061.6" text-anchor="middle" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="12.5" font-weight="700" fill="#1B5E3A">R10</text></g>
+<g class="reg" data-r="R11"><rect x="797.0" y="1139.5" width="38" height="21" rx="10.5" fill="#E4F4EA" stroke="#2E8B57" stroke-width="1.2"/><text x="816" y="1154.6" text-anchor="middle" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="12.5" font-weight="700" fill="#1B5E3A">R11</text></g>
+<g class="reg" data-r="R12"><rect x="881.0" y="1215.5" width="38" height="21" rx="10.5" fill="#E4F4EA" stroke="#2E8B57" stroke-width="1.2"/><text x="900" y="1230.6" text-anchor="middle" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="12.5" font-weight="700" fill="#1B5E3A">R12</text></g>
+<g class="reg" data-r="R13"><rect x="797.0" y="1286.5" width="38" height="21" rx="10.5" fill="#E4F4EA" stroke="#2E8B57" stroke-width="1.2"/><text x="816" y="1301.6" text-anchor="middle" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="12.5" font-weight="700" fill="#1B5E3A">R13</text></g>
+<g class="reg" data-r="R14"><rect x="797.0" y="1379.5" width="38" height="21" rx="10.5" fill="#E4F4EA" stroke="#2E8B57" stroke-width="1.2"/><text x="816" y="1394.6" text-anchor="middle" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="12.5" font-weight="700" fill="#1B5E3A">R14</text></g>
+<g class="reg" data-r="R15"><rect x="855.0" y="1499.5" width="38" height="21" rx="10.5" fill="#E4F4EA" stroke="#2E8B57" stroke-width="1.2"/><text x="874" y="1514.6" text-anchor="middle" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="12.5" font-weight="700" fill="#1B5E3A">R15</text></g>
+<g class="reg" data-r="R16"><rect x="807.0" y="1613.5" width="38" height="21" rx="10.5" fill="#E4F4EA" stroke="#2E8B57" stroke-width="1.2"/><text x="826" y="1628.6" text-anchor="middle" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="12.5" font-weight="700" fill="#1B5E3A">R16</text></g>
+<g class="reg" data-r="R17"><rect x="699.0" y="1583.5" width="38" height="21" rx="10.5" fill="#E4F4EA" stroke="#2E8B57" stroke-width="1.2"/><text x="718" y="1598.6" text-anchor="middle" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="12.5" font-weight="700" fill="#1B5E3A">R17</text></g>
+<text class="cap" x="1066" y="668" text-anchor="middle" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="12.5" fill="#1B5E3A">vanjska regija</text>
+<g class="reg" data-r="R18"><rect x="1047.0" y="629.5" width="38" height="21" rx="10.5" fill="#E4F4EA" stroke="#2E8B57" stroke-width="1.2"/><text x="1066" y="644.6" text-anchor="middle" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="12.5" font-weight="700" fill="#1B5E3A">R18</text></g>
+<rect x="720" y="112" width="436" height="148" rx="14" fill="#F4F7FB" stroke="#D5DEEA"/>
+<text x="742" y="154" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="26" font-weight="700" fill="#143A73">V(G) = 18</text>
+<text x="742" y="186" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="13" fill="#5B6572">Grane i čvorovi</text>
+<text x="856" y="186" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="13.5" font-weight="600" fill="#1F2933">E − N + 2 = 51 − 35 + 2 = 18</text>
+<text x="742" y="211" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="13" fill="#5B6572">Binarne odluke</text>
+<text x="856" y="211" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="13.5" font-weight="600" fill="#1F2933">P + 1 = 17 + 1 = 18</text>
+<text x="742" y="236" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="13" fill="#5B6572">Regije</text>
+<text x="856" y="236" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="13.5" font-weight="600" fill="#1F2933">R1–R18 = 18</text>
+<circle cx="978" cy="330" r="9" fill="#DCE9FF" stroke="#2457A6" stroke-width="1.8"/>
+<text x="1006" y="334.6" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="13" fill="#3C4550">odluka (predikatni čvor)</text>
+<circle cx="978" cy="367" r="9" fill="#FFFFFF" stroke="#5B6572" stroke-width="1.8"/>
+<text x="1006" y="371.6" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="13" fill="#3C4550">iskaz ili blok iskaza</text>
+<circle cx="978" cy="404" r="9" fill="#FDE4E1" stroke="#B42318" stroke-width="1.8"/>
+<text x="1006" y="408.6" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="13" fill="#3C4550">izlaz sa izuzetkom (throw)</text>
+<circle cx="978" cy="441" r="11.5" fill="#fff" stroke="#1F2933" stroke-width="1.5"/>
+<circle cx="978" cy="441" r="9" fill="#1F2933" stroke="#1F2933" stroke-width="1.8"/>
+<text x="1006" y="445.6" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="13" fill="#3C4550">zajednički izlaz (kraj)</text>
+<path d="M965 478 H982" stroke="#B45309" stroke-width="2.2" stroke-linecap="round"/><path d="M992 478 l-10 -5 v10 Z" fill="#B45309"/>
+<text x="1006" y="482.6" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="13" fill="#3C4550">povratak na početak petlje</text>
+<rect x="962" y="505" width="32" height="20" rx="10" fill="#E4F4EA" stroke="#2E8B57" stroke-width="1.2"/><text x="978" y="519.4" text-anchor="middle" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="12" font-weight="700" fill="#1B5E3A">R1</text>
+<text x="1006" y="519.6" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="13" fill="#3C4550">regija (R)</text>
+</svg>
