@@ -20,6 +20,7 @@ public static class ProcjenaCekanjaTuningPodaci
         ("V2 prekid petlje", (s, l, k, t, m) => s.IzracunajMinuteCekanja2(l, k, t, m)),
         ("V3 rad izvan petlje", (s, l, k, t, m) => s.IzracunajMinuteCekanja3(l, k, t, m)),
         ("V4 redukcija jacine", (s, l, k, t, m) => s.IzracunajMinuteCekanja4(l, k, t, m)),
+        ("V5 bez sortiranja", (s, l, k, t, m) => s.IzracunajMinuteCekanja5(l, k, t, m)),
     };
 
     // Kombinacija svaka verzija × svaki scenarij (validni: očekivane minute; izuzeci: poruka).
