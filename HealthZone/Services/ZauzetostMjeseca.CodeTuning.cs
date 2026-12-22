@@ -145,5 +145,58 @@ namespace HealthZone.Services
 
             return zauzetiDaniCount >= radniDaniUMjesecu;
         }
+
+        // ─── VERZIJA 5 ───────────────────────────────────────────────────────
+        // Tehnika: TUNING LOGIČKIH IZRAZA – prekid provjere čim je rezultat poznat.
+        // a) Ako svih termina (bilo kojeg doktora) ima manje od radniDani × 7, nemoguće je da
+        //    radniDani dana imaju po 7 termina → odmah false, bez prolaska kroz listu.
+        // b) Brojanje popunjenih dana staje čim dostigne broj radnih dana.
+        public static bool JeMjesecZauzet5(IEnumerable<Termin> termini, string doktorId, int godina, int mjesec)
+        {
+            if (string.IsNullOrEmpty(doktorId))
+                return false;
+
+            if (termini == null)
+                throw new Exception(PorukaNemaTermina);
+
+            if (mjesec < 1 || mjesec > 12)
+                throw new Exception(PorukaNevalidanMjesec);
+
+            int ukupnoSlotova = 7;
+
+            int brojDana = DateTime.DaysInMonth(godina, mjesec);
+            int radniDaniUMjesecu = 20;
+            int danUSedmici = (int)new DateTime(godina, mjesec, 29 > brojDana ? brojDana : 29).DayOfWeek;
+            for (int dan = 29; dan <= brojDana; dan++)
+            {
+                if (danUSedmici != (int)DayOfWeek.Saturday && danUSedmici != (int)DayOfWeek.Sunday)
+                    radniDaniUMjesecu++;
+                danUSedmici = danUSedmici == 6 ? 0 : danUSedmici + 1;
+            }
+
+            // ← TUNING a): rezultat je poznat bez prolaska kroz termine
+            if (termini is ICollection<Termin> kolekcija && kolekcija.Count < radniDaniUMjesecu * ukupnoSlotova)
+                return false;
+
+            var pocetakMjeseca = new DateTime(godina, mjesec, 1);
+            var pocetakSljedeceg = pocetakMjeseca.AddMonths(1);
+
+            var terminaPoDanu = new int[32];
+            foreach (var t in termini)
+            {
+                if (t.Status != Status.Otkazan && t.Datum >= pocetakMjeseca && t.Datum < pocetakSljedeceg
+                    && t.DoktorID == doktorId)
+                    terminaPoDanu[t.Datum.Day]++;
+            }
+
+            int zauzetiDaniCount = 0;
+            for (int dan = 1; dan <= brojDana; dan++)
+            {
+                if (terminaPoDanu[dan] >= ukupnoSlotova && ++zauzetiDaniCount >= radniDaniUMjesecu)
+                    return true;                            // ← TUNING b): prekid čim je poznato
+            }
+
+            return false;
+        }
     }
 }
