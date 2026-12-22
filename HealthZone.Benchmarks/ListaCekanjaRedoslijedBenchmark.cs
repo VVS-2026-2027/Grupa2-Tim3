@@ -53,4 +53,7 @@ public class ListaCekanjaRedoslijedBenchmark
 
     [Benchmark(Description = "V5 HashSet indeks")]
     public int V5() => KorisnikNaListiService.IzracunajRedoslijed5(_lista, Sada).Count;
+
+    [Benchmark(Description = "V8 konacna (refaktoring)")]
+    public int V8() => KorisnikNaListiService.IzracunajRedoslijed8(_lista, Sada).Count;
 }
