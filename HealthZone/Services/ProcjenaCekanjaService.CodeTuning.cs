@@ -148,5 +148,69 @@ namespace HealthZone.Services
 
             return cekanje + minuteRada;
         }
+
+        // ─── VERZIJA 4 ───────────────────────────────────────────────────────
+        // Tehnika: TUNING IZRAZA – redukcija jačine operacija.
+        // Promjene:
+        //   a) operacija modulo (%) i grananje za pauzu u SVAKOJ iteraciji zamijenjeni su
+        //      jednim cjelobrojnim dijeljenjem POSLIJE petlje (broj pauza = pregledi / 4);
+        //   b) while petlja koja oduzima dan po dan zamijenjena je zatvorenom formulom
+        //      (jedno dijeljenje i jedan ostatak), pa broj operacija više ne raste s brojem dana.
+        public int IzracunajMinuteCekanja4(IList<KorisnikNaListi> pacijentiNaListi, string korisnikId,
+            int trajanjePregledaMin, int minutaRadnogDana)
+        {
+            if (pacijentiNaListi == null)
+                throw new Exception(PorukaNemaListe);
+
+            if (trajanjePregledaMin <= 0)
+                throw new Exception(PorukaNevalidnoTrajanje);
+
+            if (minutaRadnogDana < 0 || minutaRadnogDana >= RadniDanMin)
+                throw new Exception(PorukaIzvanRadnogVremena);
+
+            int[] trajanjePoPrioritetu =
+            {
+                trajanjePregledaMin * ProcenatKontrolni / 100,
+                trajanjePregledaMin * ProcenatRedovni / 100,
+                trajanjePregledaMin * ProcenatHitni / 100
+            };
+
+            var sortirana = pacijentiNaListi
+                .OrderByDescending(p => (int)(p.Korisnik?.Prioritet ?? Prioritet.Nizak))
+                .ThenBy(p => p.Datum)
+                .ToList();
+
+            bool pronadjen = false;
+            int minuteRada = 0;
+            int obavljeniPregledi = 0;
+
+            foreach (var p in sortirana)
+            {
+                if (p.KorisnikID == korisnikId)
+                {
+                    pronadjen = true;
+                    break;
+                }
+
+                minuteRada += trajanjePoPrioritetu[(int)(p.Korisnik?.Prioritet ?? Prioritet.Nizak)];
+                obavljeniPregledi++;
+            }
+
+            if (!pronadjen)
+                throw new Exception(PorukaPacijentNijeNaListi);
+
+            // ← TUNING a): jedna operacija umjesto % u svakoj iteraciji
+            minuteRada += obavljeniPregledi / PreglediDoPauze * TrajanjePauzeMin;
+
+            // ← TUNING b): zatvorena formula umjesto petlje dan po dan
+            int kapacitetDana = RadniDanMin - minutaRadnogDana;
+            if (minuteRada < kapacitetDana)
+                return minuteRada;
+
+            int visak = minuteRada - kapacitetDana;
+            return kapacitetDana + NeradnoVrijemeMin
+                   + visak / RadniDanMin * (RadniDanMin + NeradnoVrijemeMin)
+                   + visak % RadniDanMin;
+        }
     }
 }
