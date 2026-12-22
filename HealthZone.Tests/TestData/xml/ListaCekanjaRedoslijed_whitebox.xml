@@ -1,0 +1,353 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Projekat 2 (Ramiz Plančić): white-box scenariji za KorisnikNaListiService.IzracunajRedoslijed.
+     sada = 2026-12-15 12:00; prije = "dani.sati:minute" prije trenutka sada; prioritet = Nizak|Srednji|Visok|null (korisnik bez prioriteta)|bezKorisnika.
+     ocekivano = KorisnikNaListiID-evi u očekivanom redoslijedu. -->
+<scenariji sada="2026-12-15T12:00:00">
+  <scenarij id="TC-01" grupa="NI" opis="Svi iskazi: null unos, duplikat, starenje +2 / +1 / bez, ograničenje na Visok za oba pacijenta, zamjena">
+    <lista>
+      <k null="true" />
+      <k id="1" korisnik="A" prioritet="Srednji" prije="40.00:00" />
+      <k id="2" korisnik="B" prioritet="Nizak" prije="20.00:00" />
+      <k id="3" korisnik="A" prioritet="Visok" prije="1.00:00" />
+      <k id="4" korisnik="C" prioritet="Visok" prije="2.00:00" />
+      <k id="5" korisnik="D" prioritet="Visok" prije="45.00:00" />
+      <k id="6" korisnik="E" prioritet="Nizak" prije="1.00:00" />
+    </lista>
+    <ocekivano>5,1,4,2,6</ocekivano>
+  </scenarij>
+  <scenarij id="TC-02" grupa="NI-IZ" opis="throw: lista je null">
+    <lista null="true" />
+    <ocekivanaPoruka>Lista čekanja nije proslijeđena.</ocekivanaPoruka>
+  </scenarij>
+  <scenarij id="TC-03" grupa="GR" opis="prazna lista: obje petlje sortiranja bez prolaza">
+    <lista>
+    </lista>
+    <ocekivano></ocekivano>
+  </scenarij>
+  <scenarij id="TC-04" grupa="GR" opis="jedan pacijent: unutrašnja foreach petlja bez prolaza, for i bez prolaza">
+    <lista>
+      <k id="7" korisnik="A" prioritet="Nizak" prije="0.00:00" />
+    </lista>
+    <ocekivano>7</ocekivano>
+  </scenarij>
+  <scenarij id="TC-05" grupa="GR" opis="dva različita pacijenta u ispravnom redoslijedu: nema zamjene">
+    <lista>
+      <k id="8" korisnik="A" prioritet="Visok" prije="1.00:00" />
+      <k id="9" korisnik="B" prioritet="Nizak" prije="2.00:00" />
+    </lista>
+    <ocekivano>8,9</ocekivano>
+  </scenarij>
+  <scenarij id="TC-06" grupa="GR" opis="dva različita pacijenta u pogrešnom redoslijedu: zamjena">
+    <lista>
+      <k id="10" korisnik="A" prioritet="Nizak" prije="1.00:00" />
+      <k id="11" korisnik="B" prioritet="Visok" prije="2.00:00" />
+    </lista>
+    <ocekivano>11,10</ocekivano>
+  </scenarij>
+  <scenarij id="TC-07" grupa="GR" opis="drugi unos istog pacijenta se odbacuje (if !duplikat = false)">
+    <lista>
+      <k id="12" korisnik="A" prioritet="Nizak" prije="5.00:00" />
+      <k id="13" korisnik="A" prioritet="Visok" prije="1.00:00" />
+    </lista>
+    <ocekivano>12</ocekivano>
+  </scenarij>
+  <scenarij id="TC-08" grupa="UV-ZAMJENA" opis="MC/DC: C1 = T (b ima viši prioritet) → zamjena">
+    <lista>
+      <k id="14" korisnik="A" prioritet="Nizak" prije="3.00:00" />
+      <k id="15" korisnik="B" prioritet="Srednji" prije="1.00:00" />
+    </lista>
+    <ocekivano>15,14</ocekivano>
+  </scenarij>
+  <scenarij id="TC-09" grupa="UV-ZAMJENA" opis="MC/DC: C1 = F, C2 = T, C3 = T (isti prioritet, b se prijavio ranije) → zamjena">
+    <lista>
+      <k id="16" korisnik="A" prioritet="Srednji" prije="1.00:00" />
+      <k id="17" korisnik="B" prioritet="Srednji" prije="3.00:00" />
+    </lista>
+    <ocekivano>17,16</ocekivano>
+  </scenarij>
+  <scenarij id="TC-10" grupa="UV-ZAMJENA" opis="MC/DC: C1 = F, C2 = T, C3 = F (isti prioritet, a se prijavio ranije) → bez zamjene">
+    <lista>
+      <k id="18" korisnik="A" prioritet="Srednji" prije="3.00:00" />
+      <k id="19" korisnik="B" prioritet="Srednji" prije="1.00:00" />
+    </lista>
+    <ocekivano>18,19</ocekivano>
+  </scenarij>
+  <scenarij id="TC-11" grupa="UV-ZAMJENA" opis="MC/DC: C1 = F, C2 = F, C3 = T (b niži prioritet iako ranije prijavljen) → bez zamjene">
+    <lista>
+      <k id="20" korisnik="A" prioritet="Visok" prije="1.00:00" />
+      <k id="21" korisnik="B" prioritet="Nizak" prije="3.00:00" />
+    </lista>
+    <ocekivano>20,21</ocekivano>
+  </scenarij>
+  <scenarij id="TC-12" grupa="UV-STARENJE" opis="tačno 14 dana: bez starenja (Nizak ostaje iza Srednji)">
+    <lista>
+      <k id="22" korisnik="S" prioritet="Srednji" prije="0.00:00" />
+      <k id="23" korisnik="N" prioritet="Nizak" prije="14.00:00" />
+    </lista>
+    <ocekivano>22,23</ocekivano>
+  </scenarij>
+  <scenarij id="TC-13" grupa="UV-STARENJE" opis="14 dana + 1 min: +1 nivo (Nizak → Srednji, prijavljen ranije, pa ide naprijed)">
+    <lista>
+      <k id="24" korisnik="S" prioritet="Srednji" prije="0.00:00" />
+      <k id="25" korisnik="N" prioritet="Nizak" prije="14.00:01" />
+    </lista>
+    <ocekivano>25,24</ocekivano>
+  </scenarij>
+  <scenarij id="TC-14" grupa="UV-STARENJE" opis="13 dana 23:59: bez starenja">
+    <lista>
+      <k id="26" korisnik="S" prioritet="Srednji" prije="0.00:00" />
+      <k id="27" korisnik="N" prioritet="Nizak" prije="13.23:59" />
+    </lista>
+    <ocekivano>26,27</ocekivano>
+  </scenarij>
+  <scenarij id="TC-15" grupa="UV-STARENJE" opis="tačno 30 dana: samo +1 (Nizak → Srednji, ostaje iza Visok)">
+    <lista>
+      <k id="28" korisnik="V" prioritet="Visok" prije="0.00:00" />
+      <k id="29" korisnik="N" prioritet="Nizak" prije="30.00:00" />
+    </lista>
+    <ocekivano>28,29</ocekivano>
+  </scenarij>
+  <scenarij id="TC-16" grupa="UV-STARENJE" opis="30 dana + 1 min: +2 (Nizak → Visok, prijavljen ranije, ide naprijed)">
+    <lista>
+      <k id="30" korisnik="V" prioritet="Visok" prije="0.00:00" />
+      <k id="31" korisnik="N" prioritet="Nizak" prije="30.00:01" />
+    </lista>
+    <ocekivano>31,30</ocekivano>
+  </scenarij>
+  <scenarij id="TC-17" grupa="UV-STARENJE" opis="ograničenje: Visok + 2 = Visok, pa ranije prijavljeni Srednji + 2 (= Visok) ide prvi">
+    <lista>
+      <k id="32" korisnik="V" prioritet="Visok" prije="31.00:00" />
+      <k id="33" korisnik="S" prioritet="Srednji" prije="40.00:00" />
+    </lista>
+    <ocekivano>33,32</ocekivano>
+  </scenarij>
+  <scenarij id="TC-18" grupa="UV-STARENJE" opis="Srednji + 1 = Visok (tačno na granici, bez ograničavanja)">
+    <lista>
+      <k id="34" korisnik="V" prioritet="Visok" prije="0.00:00" />
+      <k id="35" korisnik="S" prioritet="Srednji" prije="20.00:00" />
+    </lista>
+    <ocekivano>35,34</ocekivano>
+  </scenarij>
+  <scenarij id="TC-19" grupa="UV-STARENJE" opis="pacijent bez učitanog korisnika i pacijent bez prioriteta se tretiraju kao Nizak">
+    <lista>
+      <k id="36" korisnik="X" prioritet="bezKorisnika" prije="2.00:00" />
+      <k id="37" korisnik="Y" prioritet="null" prije="3.00:00" />
+      <k id="38" korisnik="S" prioritet="Srednji" prije="1.00:00" />
+    </lista>
+    <ocekivano>38,37,36</ocekivano>
+  </scenarij>
+  <scenarij id="TC-20" grupa="PE-DUPLIKATI" opis="unutrašnja petlja duplikata: 0 prolaza (prvi unos)">
+    <lista>
+      <k id="39" korisnik="A" prioritet="Nizak" prije="0.00:00" />
+    </lista>
+    <ocekivano>39</ocekivano>
+  </scenarij>
+  <scenarij id="TC-21" grupa="PE-DUPLIKATI" opis="unutrašnja petlja: 1 prolaz">
+    <lista>
+      <k id="40" korisnik="A" prioritet="Nizak" prije="2.00:00" />
+      <k id="41" korisnik="B" prioritet="Nizak" prije="1.00:00" />
+    </lista>
+    <ocekivano>40,41</ocekivano>
+  </scenarij>
+  <scenarij id="TC-22" grupa="PE-DUPLIKATI" opis="unutrašnja petlja: 2 prolaza, duplikat na prvoj poziciji">
+    <lista>
+      <k id="42" korisnik="A" prioritet="Nizak" prije="3.00:00" />
+      <k id="43" korisnik="B" prioritet="Nizak" prije="2.00:00" />
+      <k id="44" korisnik="A" prioritet="Visok" prije="1.00:00" />
+    </lista>
+    <ocekivano>42,43</ocekivano>
+  </scenarij>
+  <scenarij id="TC-23" grupa="PE-DUPLIKATI" opis="unutrašnja petlja: mnogo prolaza (12 različitih)">
+    <lista>
+      <k id="45" korisnik="P00" prioritet="Nizak" prije="0.00:00" />
+      <k id="46" korisnik="P01" prioritet="Srednji" prije="3.00:00" />
+      <k id="47" korisnik="P02" prioritet="Visok" prije="6.00:00" />
+      <k id="48" korisnik="P03" prioritet="Nizak" prije="9.00:00" />
+      <k id="49" korisnik="P04" prioritet="Srednji" prije="12.00:00" />
+      <k id="50" korisnik="P05" prioritet="Visok" prije="15.00:00" />
+      <k id="51" korisnik="P06" prioritet="Nizak" prije="18.00:00" />
+      <k id="52" korisnik="P07" prioritet="Srednji" prije="21.00:00" />
+      <k id="53" korisnik="P08" prioritet="Visok" prije="24.00:00" />
+      <k id="54" korisnik="P09" prioritet="Nizak" prije="27.00:00" />
+      <k id="55" korisnik="P10" prioritet="Srednji" prije="30.00:00" />
+      <k id="56" korisnik="P11" prioritet="Visok" prije="33.00:00" />
+    </lista>
+    <ocekivano>56,55,53,52,50,47,54,51,49,46,48,45</ocekivano>
+  </scenarij>
+  <scenarij id="TC-24" grupa="PE-SORT" opis="sortiranje: n = 2 (jedan prolaz vanjske, jedan unutrašnje)">
+    <lista>
+      <k id="57" korisnik="A" prioritet="Nizak" prije="1.00:00" />
+      <k id="58" korisnik="B" prioritet="Visok" prije="1.00:00" />
+    </lista>
+    <ocekivano>58,57</ocekivano>
+  </scenarij>
+  <scenarij id="TC-25" grupa="PE-SORT" opis="sortiranje: n = 3, obrnut redoslijed (maksimalan broj zamjena)">
+    <lista>
+      <k id="59" korisnik="A" prioritet="Nizak" prije="1.00:00" />
+      <k id="60" korisnik="B" prioritet="Srednji" prije="1.00:00" />
+      <k id="61" korisnik="C" prioritet="Visok" prije="1.00:00" />
+    </lista>
+    <ocekivano>61,60,59</ocekivano>
+  </scenarij>
+  <scenarij id="TC-26" grupa="PE-SORT" opis="sortiranje: n = 3, već sortirano (0 zamjena)">
+    <lista>
+      <k id="62" korisnik="C" prioritet="Visok" prije="1.00:00" />
+      <k id="63" korisnik="B" prioritet="Srednji" prije="1.00:00" />
+      <k id="64" korisnik="A" prioritet="Nizak" prije="1.00:00" />
+    </lista>
+    <ocekivano>62,63,64</ocekivano>
+  </scenarij>
+  <scenarij id="TC-27" grupa="PE-SORT" opis="sortiranje: mnogo elemenata (15, miješano)">
+    <lista>
+      <k id="65" korisnik="P00" prioritet="Visok" prije="0.00:00" />
+      <k id="66" korisnik="P01" prioritet="Nizak" prije="7.01:00" />
+      <k id="67" korisnik="P02" prioritet="Srednji" prije="14.02:00" />
+      <k id="68" korisnik="P03" prioritet="Visok" prije="21.03:00" />
+      <k id="69" korisnik="P04" prioritet="Nizak" prije="28.04:00" />
+      <k id="70" korisnik="P05" prioritet="Srednji" prije="35.05:00" />
+      <k id="71" korisnik="P06" prioritet="Visok" prije="2.06:00" />
+      <k id="72" korisnik="P07" prioritet="Nizak" prije="9.07:00" />
+      <k id="73" korisnik="P08" prioritet="Srednji" prije="16.08:00" />
+      <k id="74" korisnik="P09" prioritet="Visok" prije="23.09:00" />
+      <k id="75" korisnik="P10" prioritet="Nizak" prije="30.10:00" />
+      <k id="76" korisnik="P11" prioritet="Srednji" prije="37.11:00" />
+      <k id="77" korisnik="P12" prioritet="Visok" prije="4.12:00" />
+      <k id="78" korisnik="P13" prioritet="Nizak" prije="11.13:00" />
+      <k id="79" korisnik="P14" prioritet="Srednji" prije="18.14:00" />
+    </lista>
+    <ocekivano>76,70,75,74,68,79,73,67,77,71,65,69,78,72,66</ocekivano>
+  </scenarij>
+  <scenarij id="TC-28" grupa="TP" opis="duplikat: def(false) → use(!duplikat) bez redefinicije; def(true) → use(!duplikat)">
+    <lista>
+      <k id="80" korisnik="A" prioritet="Nizak" prije="2.00:00" />
+      <k id="81" korisnik="B" prioritet="Nizak" prije="1.00:00" />
+      <k id="82" korisnik="A" prioritet="Visok" prije="0.00:00" />
+    </lista>
+    <ocekivano>80,81</ocekivano>
+  </scenarij>
+  <scenarij id="TC-29" grupa="TP" opis="prioritetA: def(osnovni) → use(poređenje) bez redefinicije; prioritetB: def → def(+=2) → def(=Visok) → use">
+    <lista>
+      <k id="83" korisnik="A" prioritet="Srednji" prije="1.00:00" />
+      <k id="84" korisnik="B" prioritet="Srednji" prije="35.00:00" />
+    </lista>
+    <ocekivano>84,83</ocekivano>
+  </scenarij>
+  <scenarij id="TC-30" grupa="TP-IZ" opis="lista: def(parametar null) → use(provjera) – nema use u foreach">
+    <lista null="true" />
+    <ocekivanaPoruka>Lista čekanja nije proslijeđena.</ocekivanaPoruka>
+  </scenarij>
+  <scenarij id="TC-31" grupa="PU-IZ" opis="P1: 1-2-35 (lista null)">
+    <lista null="true" />
+    <ocekivanaPoruka>Lista čekanja nije proslijeđena.</ocekivanaPoruka>
+  </scenarij>
+  <scenarij id="TC-32" grupa="PU" opis="P2: prazna lista">
+    <lista>
+    </lista>
+    <ocekivano></ocekivano>
+  </scenarij>
+  <scenarij id="TC-33" grupa="PU" opis="P3: samo null unos (5-4)">
+    <lista>
+      <k null="true" />
+    </lista>
+    <ocekivano></ocekivano>
+  </scenarij>
+  <scenarij id="TC-34" grupa="PU" opis="P4: jedan pacijent">
+    <lista>
+      <k id="85" korisnik="A" prioritet="Nizak" prije="0.00:00" />
+    </lista>
+    <ocekivano>85</ocekivano>
+  </scenarij>
+  <scenarij id="TC-35" grupa="PU" opis="P5: isti pacijent dva puta (8-9, 10-4)">
+    <lista>
+      <k id="86" korisnik="A" prioritet="Nizak" prije="0.00:00" />
+      <k id="87" korisnik="A" prioritet="Nizak" prije="0.00:00" />
+    </lista>
+    <ocekivano>86</ocekivano>
+  </scenarij>
+  <scenarij id="TC-36" grupa="PU" opis="P6: dva pacijenta, svježi, isti prioritet, a raniji (30-32)">
+    <lista>
+      <k id="88" korisnik="A" prioritet="Nizak" prije="2.00:00" />
+      <k id="89" korisnik="B" prioritet="Nizak" prije="1.00:00" />
+    </lista>
+    <ocekivano>88,89</ocekivano>
+  </scenarij>
+  <scenarij id="TC-37" grupa="PU" opis="P7: a čeka &gt; 30 dana (16-17)">
+    <lista>
+      <k id="90" korisnik="A" prioritet="Nizak" prije="31.00:00" />
+      <k id="91" korisnik="B" prioritet="Nizak" prije="1.00:00" />
+    </lista>
+    <ocekivano>90,91</ocekivano>
+  </scenarij>
+  <scenarij id="TC-38" grupa="PU" opis="P8: a čeka 15–30 dana (18-19)">
+    <lista>
+      <k id="92" korisnik="A" prioritet="Nizak" prije="20.00:00" />
+      <k id="93" korisnik="B" prioritet="Nizak" prije="1.00:00" />
+    </lista>
+    <ocekivano>92,93</ocekivano>
+  </scenarij>
+  <scenarij id="TC-39" grupa="PU" opis="P9: a ograničen na Visok (20-21)">
+    <lista>
+      <k id="94" korisnik="A" prioritet="Srednji" prije="31.00:00" />
+      <k id="95" korisnik="B" prioritet="Nizak" prije="1.00:00" />
+    </lista>
+    <ocekivano>94,95</ocekivano>
+  </scenarij>
+  <scenarij id="TC-40" grupa="PU" opis="P10: b čeka &gt; 30 dana (22-23)">
+    <lista>
+      <k id="96" korisnik="A" prioritet="Visok" prije="40.00:00" />
+      <k id="97" korisnik="B" prioritet="Nizak" prije="31.00:00" />
+    </lista>
+    <ocekivano>96,97</ocekivano>
+  </scenarij>
+  <scenarij id="TC-41" grupa="PU" opis="P11: b čeka 15–30 dana (24-25)">
+    <lista>
+      <k id="98" korisnik="A" prioritet="Srednji" prije="40.00:00" />
+      <k id="99" korisnik="B" prioritet="Nizak" prije="20.00:00" />
+    </lista>
+    <ocekivano>98,99</ocekivano>
+  </scenarij>
+  <scenarij id="TC-42" grupa="PU" opis="P12: b ograničen na Visok (26-27)">
+    <lista>
+      <k id="100" korisnik="A" prioritet="Visok" prije="40.00:00" />
+      <k id="101" korisnik="B" prioritet="Srednji" prije="31.00:00" />
+    </lista>
+    <ocekivano>100,101</ocekivano>
+  </scenarij>
+  <scenarij id="TC-43" grupa="PU" opis="P13: pB &gt; pA → zamjena (28-31)">
+    <lista>
+      <k id="102" korisnik="A" prioritet="Nizak" prije="1.00:00" />
+      <k id="103" korisnik="B" prioritet="Visok" prije="1.00:00" />
+    </lista>
+    <ocekivano>103,102</ocekivano>
+  </scenarij>
+  <scenarij id="TC-44" grupa="PU" opis="P14: pB &lt; pA (29-32)">
+    <lista>
+      <k id="104" korisnik="A" prioritet="Visok" prije="1.00:00" />
+      <k id="105" korisnik="B" prioritet="Nizak" prije="1.00:00" />
+    </lista>
+    <ocekivano>104,105</ocekivano>
+  </scenarij>
+  <scenarij id="TC-45" grupa="PU" opis="P15: isti prioritet, b raniji → zamjena (30-31)">
+    <lista>
+      <k id="106" korisnik="A" prioritet="Nizak" prije="1.00:00" />
+      <k id="107" korisnik="B" prioritet="Nizak" prije="2.00:00" />
+    </lista>
+    <ocekivano>107,106</ocekivano>
+  </scenarij>
+  <scenarij id="TC-46" grupa="PU" opis="P16: tri pacijenta (vanjska for petlja 2 prolaza)">
+    <lista>
+      <k id="108" korisnik="A" prioritet="Visok" prije="3.00:00" />
+      <k id="109" korisnik="B" prioritet="Srednji" prije="2.00:00" />
+      <k id="110" korisnik="C" prioritet="Nizak" prije="1.00:00" />
+    </lista>
+    <ocekivano>108,109,110</ocekivano>
+  </scenarij>
+  <scenarij id="TC-47" grupa="PU" opis="P17: drugi pacijent različit od prvog (8-7)">
+    <lista>
+      <k id="111" korisnik="A" prioritet="Visok" prije="2.00:00" />
+      <k id="112" korisnik="B" prioritet="Visok" prije="1.00:00" />
+      <k id="113" korisnik="B" prioritet="Nizak" prije="0.00:00" />
+    </lista>
+    <ocekivano>111,112</ocekivano>
+  </scenarij>
+</scenariji>
