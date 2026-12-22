@@ -49,5 +49,49 @@ namespace HealthZone.Services
 
             return zauzetiDaniCount >= radniDaniUMjesecu;
         }
+
+        // ─── VERZIJA 3 ───────────────────────────────────────────────────────
+        // Tehnika: TUNING PODATAKA – niz brojača umjesto GroupBy (.NET: bez LINQ alokacija).
+        // Where/GroupBy/Count pravi grupe (liste) za svaki dan. Za odluku treba samo BROJ
+        // termina po danu, pa je dovoljan niz int[32] (indeks = dan u mjesecu) i jedan prolaz.
+        public static bool JeMjesecZauzet3(IEnumerable<Termin> termini, string doktorId, int godina, int mjesec)
+        {
+            if (string.IsNullOrEmpty(doktorId))
+                return false;
+
+            if (termini == null)
+                throw new Exception(PorukaNemaTermina);
+
+            if (mjesec < 1 || mjesec > 12)
+                throw new Exception(PorukaNevalidanMjesec);
+
+            int ukupnoSlotova = 7;
+
+            int brojDana = DateTime.DaysInMonth(godina, mjesec);
+            int radniDaniUMjesecu = 20;
+            int danUSedmici = (int)new DateTime(godina, mjesec, 29 > brojDana ? brojDana : 29).DayOfWeek;
+            for (int dan = 29; dan <= brojDana; dan++)
+            {
+                if (danUSedmici != (int)DayOfWeek.Saturday && danUSedmici != (int)DayOfWeek.Sunday)
+                    radniDaniUMjesecu++;
+                danUSedmici = danUSedmici == 6 ? 0 : danUSedmici + 1;
+            }
+
+            // ← TUNING: brojač po danu umjesto grupa
+            var terminaPoDanu = new int[32];
+            foreach (var t in termini)
+            {
+                if (t.DoktorID == doktorId && t.Datum.Year == godina && t.Datum.Month == mjesec
+                    && t.Status != Status.Otkazan)
+                    terminaPoDanu[t.Datum.Day]++;
+            }
+
+            int zauzetiDaniCount = 0;
+            for (int dan = 1; dan <= brojDana; dan++)
+                if (terminaPoDanu[dan] >= ukupnoSlotova)
+                    zauzetiDaniCount++;
+
+            return zauzetiDaniCount >= radniDaniUMjesecu;
+        }
     }
 }
