@@ -82,5 +82,71 @@ namespace HealthZone.Services
 
             return cekanje + minuteRada;
         }
+
+        // ─── VERZIJA 3 ───────────────────────────────────────────────────────
+        // Tehnika: TUNING PETLJI – minimiziranje rada unutar petlje (uz lookup tabelu).
+        // Promjena: trajanje pregleda po prioritetu ne zavisi od pacijenta nego samo od
+        // trajanjePregledaMin, pa se tri množenja/dijeljenja i switch iz svake iteracije
+        // zamjenjuju tabelom koja se izračuna JEDNOM prije petlje. U petlji ostaje samo
+        // čitanje iz niza po indeksu prioriteta (Nizak = 0, Srednji = 1, Visok = 2).
+        // Pretpostavka: Prioritet ima samo te tri vrijednosti (enum), pa indeks ne izlazi iz niza.
+        public int IzracunajMinuteCekanja3(IList<KorisnikNaListi> pacijentiNaListi, string korisnikId,
+            int trajanjePregledaMin, int minutaRadnogDana)
+        {
+            if (pacijentiNaListi == null)
+                throw new Exception(PorukaNemaListe);
+
+            if (trajanjePregledaMin <= 0)
+                throw new Exception(PorukaNevalidnoTrajanje);
+
+            if (minutaRadnogDana < 0 || minutaRadnogDana >= RadniDanMin)
+                throw new Exception(PorukaIzvanRadnogVremena);
+
+            // ← TUNING: računa se jednom, izvan petlje (indeks = (int)Prioritet)
+            int[] trajanjePoPrioritetu =
+            {
+                trajanjePregledaMin * ProcenatKontrolni / 100,
+                trajanjePregledaMin * ProcenatRedovni / 100,
+                trajanjePregledaMin * ProcenatHitni / 100
+            };
+
+            var sortirana = pacijentiNaListi
+                .OrderByDescending(p => (int)(p.Korisnik?.Prioritet ?? Prioritet.Nizak))
+                .ThenBy(p => p.Datum)
+                .ToList();
+
+            bool pronadjen = false;
+            int minuteRada = 0;
+            int obavljeniPregledi = 0;
+
+            foreach (var p in sortirana)
+            {
+                if (p.KorisnikID == korisnikId)
+                {
+                    pronadjen = true;
+                    break;
+                }
+
+                minuteRada += trajanjePoPrioritetu[(int)(p.Korisnik?.Prioritet ?? Prioritet.Nizak)];
+                obavljeniPregledi++;
+
+                if (obavljeniPregledi % PreglediDoPauze == 0)
+                    minuteRada += TrajanjePauzeMin;
+            }
+
+            if (!pronadjen)
+                throw new Exception(PorukaPacijentNijeNaListi);
+
+            int cekanje = 0;
+            int kapacitetDana = RadniDanMin - minutaRadnogDana;
+            while (minuteRada >= kapacitetDana)
+            {
+                cekanje += kapacitetDana + NeradnoVrijemeMin;
+                minuteRada -= kapacitetDana;
+                kapacitetDana = RadniDanMin;
+            }
+
+            return cekanje + minuteRada;
+        }
     }
 }
