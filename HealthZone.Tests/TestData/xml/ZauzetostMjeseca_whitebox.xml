@@ -1,0 +1,418 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Projekat 2 (Irhad Bresic): white-box scenariji za ZauzetostMjeseca.JeMjesecZauzet.
+     <grupa dani="radni|vikend|svi|radniBez:k|a-b|d1,d2" termina="broj po danu" doktor status godina mjesec sat /> -->
+<scenariji>
+  <scenarij id="NI-01" grupa="NI" opis="Svi iskazi: februar 2026, svi radni dani imaju 7 termina">
+    <termini iterator="false">
+      <grupa dani="radni" termina="7" doktor="D1" status="Potvrdjen" godina="2026" mjesec="2" sat="8" />
+    </termini>
+    <doktorId>D1</doktorId>
+    <godina>2026</godina>
+    <mjesec>2</mjesec>
+    <ocekivano>true</ocekivano>
+  </scenarij>
+  <scenarij id="NI-02" grupa="NI" opis="return false: doktorId prazan">
+    <termini iterator="false">
+      <grupa dani="radni" termina="7" doktor="D1" status="Potvrdjen" godina="2026" mjesec="2" sat="8" />
+    </termini>
+    <doktorId></doktorId>
+    <godina>2026</godina>
+    <mjesec>2</mjesec>
+    <ocekivano>false</ocekivano>
+  </scenarij>
+  <scenarij id="NI-03" grupa="NI-IZ" opis="throw: lista termina je null">
+    <termini null="true" />
+    <doktorId>D1</doktorId>
+    <godina>2026</godina>
+    <mjesec>2</mjesec>
+    <ocekivanaPoruka>Lista termina nije proslijeđena.</ocekivanaPoruka>
+  </scenarij>
+  <scenarij id="NI-04" grupa="NI-IZ" opis="throw: mjesec 13">
+    <termini iterator="false">
+    </termini>
+    <doktorId>D1</doktorId>
+    <godina>2026</godina>
+    <mjesec>13</mjesec>
+    <ocekivanaPoruka>Mjesec mora biti između 1 i 12.</ocekivanaPoruka>
+  </scenarij>
+  <scenarij id="GR-01" grupa="GR" opis="if doktorId null/prazan = true (null)">
+    <termini iterator="false">
+      <grupa dani="radni" termina="7" doktor="D1" status="Potvrdjen" godina="2026" mjesec="2" sat="8" />
+    </termini>
+    <doktorId null="true" />
+    <godina>2026</godina>
+    <mjesec>2</mjesec>
+    <ocekivano>false</ocekivano>
+  </scenarij>
+  <scenarij id="GR-02" grupa="GR" opis="if doktorId null/prazan = false, mjesec nije zauzet (1 radni dan fali)">
+    <termini iterator="false">
+      <grupa dani="radniBez:1" termina="7" doktor="D1" status="Potvrdjen" godina="2026" mjesec="2" sat="8" />
+    </termini>
+    <doktorId>D1</doktorId>
+    <godina>2026</godina>
+    <mjesec>2</mjesec>
+    <ocekivano>false</ocekivano>
+  </scenarij>
+  <scenarij id="GR-03" grupa="GR-IZ" opis="if termini == null = true">
+    <termini null="true" />
+    <doktorId>D1</doktorId>
+    <godina>2026</godina>
+    <mjesec>4</mjesec>
+    <ocekivanaPoruka>Lista termina nije proslijeđena.</ocekivanaPoruka>
+  </scenarij>
+  <scenarij id="GR-04" grupa="GR-IZ" opis="if mjesec izvan 1–12 = true (0)">
+    <termini iterator="false">
+    </termini>
+    <doktorId>D1</doktorId>
+    <godina>2026</godina>
+    <mjesec>0</mjesec>
+    <ocekivanaPoruka>Mjesec mora biti između 1 i 12.</ocekivanaPoruka>
+  </scenarij>
+  <scenarij id="UV-01" grupa="UV-MJ" opis="mjesec 1: C1=F, C2=F (donja granica)">
+    <termini iterator="false">
+      <grupa dani="radni" termina="7" doktor="D1" status="Potvrdjen" godina="2026" mjesec="1" sat="8" />
+    </termini>
+    <doktorId>D1</doktorId>
+    <godina>2026</godina>
+    <mjesec>1</mjesec>
+    <ocekivano>true</ocekivano>
+  </scenarij>
+  <scenarij id="UV-02" grupa="UV-MJ" opis="mjesec 12: C1=F, C2=F (gornja granica)">
+    <termini iterator="false">
+      <grupa dani="radni" termina="7" doktor="D1" status="Potvrdjen" godina="2026" mjesec="12" sat="8" />
+    </termini>
+    <doktorId>D1</doktorId>
+    <godina>2026</godina>
+    <mjesec>12</mjesec>
+    <ocekivano>true</ocekivano>
+  </scenarij>
+  <scenarij id="UV-03" grupa="UV-MJ-IZ" opis="mjesec 0: C1=T">
+    <termini iterator="false">
+    </termini>
+    <doktorId>D1</doktorId>
+    <godina>2026</godina>
+    <mjesec>0</mjesec>
+    <ocekivanaPoruka>Mjesec mora biti između 1 i 12.</ocekivanaPoruka>
+  </scenarij>
+  <scenarij id="UV-04" grupa="UV-MJ-IZ" opis="mjesec 13: C1=F, C2=T">
+    <termini iterator="false">
+    </termini>
+    <doktorId>D1</doktorId>
+    <godina>2026</godina>
+    <mjesec>13</mjesec>
+    <ocekivanaPoruka>Mjesec mora biti između 1 i 12.</ocekivanaPoruka>
+  </scenarij>
+  <scenarij id="UV-05" grupa="UV-FILTER" opis="MC/DC bazni: svi uslovi filtera tačni (doktor, godina, mjesec, status)">
+    <termini iterator="false">
+      <grupa dani="radni" termina="7" doktor="D1" status="Potvrdjen" godina="2026" mjesec="4" sat="8" />
+    </termini>
+    <doktorId>D1</doktorId>
+    <godina>2026</godina>
+    <mjesec>4</mjesec>
+    <ocekivano>true</ocekivano>
+  </scenarij>
+  <scenarij id="UV-06" grupa="UV-FILTER" opis="MC/DC C1=F: termini drugog doktora">
+    <termini iterator="false">
+      <grupa dani="radni" termina="7" doktor="D2" status="Potvrdjen" godina="2026" mjesec="4" sat="8" />
+    </termini>
+    <doktorId>D1</doktorId>
+    <godina>2026</godina>
+    <mjesec>4</mjesec>
+    <ocekivano>false</ocekivano>
+  </scenarij>
+  <scenarij id="UV-07" grupa="UV-FILTER" opis="MC/DC C2=F: isti mjesec, druga godina">
+    <termini iterator="false">
+      <grupa dani="radni" termina="7" doktor="D1" status="Potvrdjen" godina="2025" mjesec="4" sat="8" />
+    </termini>
+    <doktorId>D1</doktorId>
+    <godina>2026</godina>
+    <mjesec>4</mjesec>
+    <ocekivano>false</ocekivano>
+  </scenarij>
+  <scenarij id="UV-08" grupa="UV-FILTER" opis="MC/DC C3=F: ista godina, drugi mjesec">
+    <termini iterator="false">
+      <grupa dani="radni" termina="7" doktor="D1" status="Potvrdjen" godina="2026" mjesec="5" sat="8" />
+    </termini>
+    <doktorId>D1</doktorId>
+    <godina>2026</godina>
+    <mjesec>4</mjesec>
+    <ocekivano>false</ocekivano>
+  </scenarij>
+  <scenarij id="UV-09" grupa="UV-FILTER" opis="MC/DC C4=F: svi termini otkazani">
+    <termini iterator="false">
+      <grupa dani="radni" termina="7" doktor="D1" status="Otkazan" godina="2026" mjesec="4" sat="8" />
+    </termini>
+    <doktorId>D1</doktorId>
+    <godina>2026</godina>
+    <mjesec>4</mjesec>
+    <ocekivano>false</ocekivano>
+  </scenarij>
+  <scenarij id="UV-10" grupa="UV-SLOT" opis="granica slotova: radni dani po 6 termina (ukupnoSlotova − 1)">
+    <termini iterator="false">
+      <grupa dani="radni" termina="6" doktor="D1" status="Potvrdjen" godina="2026" mjesec="4" sat="8" />
+    </termini>
+    <doktorId>D1</doktorId>
+    <godina>2026</godina>
+    <mjesec>4</mjesec>
+    <ocekivano>false</ocekivano>
+  </scenarij>
+  <scenarij id="UV-11" grupa="UV-SLOT" opis="granica slotova: radni dani po 8 termina (ukupnoSlotova + 1)">
+    <termini iterator="false">
+      <grupa dani="radni" termina="8" doktor="D1" status="Potvrdjen" godina="2026" mjesec="4" sat="8" />
+    </termini>
+    <doktorId>D1</doktorId>
+    <godina>2026</godina>
+    <mjesec>4</mjesec>
+    <ocekivano>true</ocekivano>
+  </scenarij>
+  <scenarij id="UV-12" grupa="UV-SLOT" opis="granica zauzetih dana: tačno radniDani − 1 popunjenih">
+    <termini iterator="false">
+      <grupa dani="radniBez:1" termina="7" doktor="D1" status="Potvrdjen" godina="2026" mjesec="4" sat="8" />
+    </termini>
+    <doktorId>D1</doktorId>
+    <godina>2026</godina>
+    <mjesec>4</mjesec>
+    <ocekivano>false</ocekivano>
+  </scenarij>
+  <scenarij id="UV-13" grupa="UV-SLOT" opis="granica zauzetih dana: radniDani − 1 radnih + 1 subota (vikend se broji)">
+    <termini iterator="false">
+      <grupa dani="radniBez:1" termina="7" doktor="D1" status="Potvrdjen" godina="2026" mjesec="4" sat="8" />
+      <grupa dani="4" termina="7" doktor="D1" status="Potvrdjen" godina="2026" mjesec="4" sat="8" />
+    </termini>
+    <doktorId>D1</doktorId>
+    <godina>2026</godina>
+    <mjesec>4</mjesec>
+    <ocekivano>true</ocekivano>
+  </scenarij>
+  <scenarij id="PE-01" grupa="PE-DANI" opis="n = 28 prolaza (februar 2026)">
+    <termini iterator="false">
+      <grupa dani="radni" termina="7" doktor="D1" status="Potvrdjen" godina="2026" mjesec="2" sat="8" />
+    </termini>
+    <doktorId>D1</doktorId>
+    <godina>2026</godina>
+    <mjesec>2</mjesec>
+    <ocekivano>true</ocekivano>
+  </scenarij>
+  <scenarij id="PE-02" grupa="PE-DANI" opis="n = 29 prolaza (februar 2028, prestupna)">
+    <termini iterator="false">
+      <grupa dani="radni" termina="7" doktor="D1" status="Potvrdjen" godina="2028" mjesec="2" sat="8" />
+    </termini>
+    <doktorId>D1</doktorId>
+    <godina>2028</godina>
+    <mjesec>2</mjesec>
+    <ocekivano>true</ocekivano>
+  </scenarij>
+  <scenarij id="PE-03" grupa="PE-DANI" opis="n = 30 prolaza (april 2026)">
+    <termini iterator="false">
+      <grupa dani="radni" termina="7" doktor="D1" status="Potvrdjen" godina="2026" mjesec="4" sat="8" />
+    </termini>
+    <doktorId>D1</doktorId>
+    <godina>2026</godina>
+    <mjesec>4</mjesec>
+    <ocekivano>true</ocekivano>
+  </scenarij>
+  <scenarij id="PE-04" grupa="PE-DANI" opis="n = 31 prolaz (mart 2026)">
+    <termini iterator="false">
+      <grupa dani="radni" termina="7" doktor="D1" status="Potvrdjen" godina="2026" mjesec="3" sat="8" />
+    </termini>
+    <doktorId>D1</doktorId>
+    <godina>2026</godina>
+    <mjesec>3</mjesec>
+    <ocekivano>true</ocekivano>
+  </scenarij>
+  <scenarij id="PE-05" grupa="PE-DANI" opis="n = 31, mjesec počinje subotom (august 2026), jedan radni dan fali">
+    <termini iterator="false">
+      <grupa dani="radniBez:1" termina="7" doktor="D1" status="Potvrdjen" godina="2026" mjesec="8" sat="8" />
+    </termini>
+    <doktorId>D1</doktorId>
+    <godina>2026</godina>
+    <mjesec>8</mjesec>
+    <ocekivano>false</ocekivano>
+  </scenarij>
+  <scenarij id="PE-06" grupa="PE-TERMINI" opis="implicitna petlja kroz termine: 0 termina">
+    <termini iterator="false">
+    </termini>
+    <doktorId>D1</doktorId>
+    <godina>2026</godina>
+    <mjesec>4</mjesec>
+    <ocekivano>false</ocekivano>
+  </scenarij>
+  <scenarij id="PE-07" grupa="PE-TERMINI" opis="implicitna petlja kroz termine: 1 termin">
+    <termini iterator="false">
+      <grupa dani="1" termina="1" doktor="D1" status="Potvrdjen" godina="2026" mjesec="4" sat="8" />
+    </termini>
+    <doktorId>D1</doktorId>
+    <godina>2026</godina>
+    <mjesec>4</mjesec>
+    <ocekivano>false</ocekivano>
+  </scenarij>
+  <scenarij id="PE-08" grupa="PE-TERMINI" opis="implicitna petlja kroz termine: mnogo termina (svi dani × 7, 3 doktora)">
+    <termini iterator="false">
+      <grupa dani="svi" termina="7" doktor="D1" status="Potvrdjen" godina="2026" mjesec="4" sat="8" />
+      <grupa dani="svi" termina="7" doktor="D2" status="Potvrdjen" godina="2026" mjesec="4" sat="8" />
+      <grupa dani="svi" termina="7" doktor="D3" status="Potvrdjen" godina="2026" mjesec="4" sat="8" />
+    </termini>
+    <doktorId>D1</doktorId>
+    <godina>2026</godina>
+    <mjesec>4</mjesec>
+    <ocekivano>true</ocekivano>
+  </scenarij>
+  <scenarij id="TP-01" grupa="TP" opis="radniDaniUMjesecu: def(=0) → def(++ u petlji) → use(return); 20 radnih">
+    <termini iterator="false">
+      <grupa dani="radni" termina="7" doktor="D1" status="Potvrdjen" godina="2026" mjesec="2" sat="8" />
+    </termini>
+    <doktorId>D1</doktorId>
+    <godina>2026</godina>
+    <mjesec>2</mjesec>
+    <ocekivano>true</ocekivano>
+  </scenarij>
+  <scenarij id="TP-02" grupa="TP" opis="zauzetiDaniCount: def(LINQ) → use(return) sa 0 zauzetih">
+    <termini iterator="false">
+      <grupa dani="radni" termina="3" doktor="D1" status="Potvrdjen" godina="2026" mjesec="2" sat="8" />
+    </termini>
+    <doktorId>D1</doktorId>
+    <godina>2026</godina>
+    <mjesec>2</mjesec>
+    <ocekivano>false</ocekivano>
+  </scenarij>
+  <scenarij id="TP-03" grupa="TP-IZ" opis="mjesec: def(parametar) → use(new DateTime) nije dostignut kad je nevalidan">
+    <termini iterator="false">
+    </termini>
+    <doktorId>D1</doktorId>
+    <godina>2026</godina>
+    <mjesec>-1</mjesec>
+    <ocekivanaPoruka>Mjesec mora biti između 1 i 12.</ocekivanaPoruka>
+  </scenarij>
+  <scenarij id="PU-01" grupa="PU" opis="P1: 1-2-16 (doktorId prazan)">
+    <termini iterator="false">
+    </termini>
+    <doktorId></doktorId>
+    <godina>2026</godina>
+    <mjesec>2</mjesec>
+    <ocekivano>false</ocekivano>
+  </scenarij>
+  <scenarij id="PU-02" grupa="PU-IZ" opis="P2: 1-3-4-16 (termini null)">
+    <termini null="true" />
+    <doktorId>D1</doktorId>
+    <godina>2026</godina>
+    <mjesec>2</mjesec>
+    <ocekivanaPoruka>Lista termina nije proslijeđena.</ocekivanaPoruka>
+  </scenarij>
+  <scenarij id="PU-03" grupa="PU-IZ" opis="P3: 1-3-5-7-16 (mjesec &lt; 1)">
+    <termini iterator="false">
+    </termini>
+    <doktorId>D1</doktorId>
+    <godina>2026</godina>
+    <mjesec>0</mjesec>
+    <ocekivanaPoruka>Mjesec mora biti između 1 i 12.</ocekivanaPoruka>
+  </scenarij>
+  <scenarij id="PU-04" grupa="PU-IZ" opis="P4: 1-3-5-6-7-16 (mjesec &gt; 12)">
+    <termini iterator="false">
+    </termini>
+    <doktorId>D1</doktorId>
+    <godina>2026</godina>
+    <mjesec>13</mjesec>
+    <ocekivanaPoruka>Mjesec mora biti između 1 i 12.</ocekivanaPoruka>
+  </scenarij>
+  <scenarij id="PU-05" grupa="PU" opis="P5: petlja 20 radnih / 4 subote / 4 nedjelje (feb 2026)">
+    <termini iterator="false">
+      <grupa dani="radni" termina="7" doktor="D1" status="Potvrdjen" godina="2026" mjesec="2" sat="8" />
+    </termini>
+    <doktorId>D1</doktorId>
+    <godina>2026</godina>
+    <mjesec>2</mjesec>
+    <ocekivano>true</ocekivano>
+  </scenarij>
+  <scenarij id="PU-06" grupa="PU" opis="P6: petlja 21 / 4 / 4 (feb 2028)">
+    <termini iterator="false">
+      <grupa dani="radni" termina="7" doktor="D1" status="Potvrdjen" godina="2028" mjesec="2" sat="8" />
+    </termini>
+    <doktorId>D1</doktorId>
+    <godina>2028</godina>
+    <mjesec>2</mjesec>
+    <ocekivano>true</ocekivano>
+  </scenarij>
+  <scenarij id="PU-07" grupa="PU" opis="P7: petlja 22 / 4 / 5 (mart 2026)">
+    <termini iterator="false">
+      <grupa dani="radni" termina="7" doktor="D1" status="Potvrdjen" godina="2026" mjesec="3" sat="8" />
+    </termini>
+    <doktorId>D1</doktorId>
+    <godina>2026</godina>
+    <mjesec>3</mjesec>
+    <ocekivano>true</ocekivano>
+  </scenarij>
+  <scenarij id="PU-08" grupa="PU" opis="P8: petlja 21 / 5 / 5 (august 2026)">
+    <termini iterator="false">
+      <grupa dani="radni" termina="7" doktor="D1" status="Potvrdjen" godina="2026" mjesec="8" sat="8" />
+    </termini>
+    <doktorId>D1</doktorId>
+    <godina>2026</godina>
+    <mjesec>8</mjesec>
+    <ocekivano>true</ocekivano>
+  </scenarij>
+  <scenarij id="RG-01" grupa="RG" opis="termini sa različitim satima u danu (grupisanje po datumu)">
+    <termini iterator="false">
+      <grupa dani="radni" termina="4" doktor="D1" status="Potvrdjen" godina="2026" mjesec="4" sat="8" />
+      <grupa dani="radni" termina="3" doktor="D1" status="Potvrdjen" godina="2026" mjesec="4" sat="14" />
+    </termini>
+    <doktorId>D1</doktorId>
+    <godina>2026</godina>
+    <mjesec>4</mjesec>
+    <ocekivano>true</ocekivano>
+  </scenarij>
+  <scenarij id="RG-02" grupa="RG" opis="samo vikendi puni (8 dana) – nije zauzet">
+    <termini iterator="false">
+      <grupa dani="vikend" termina="7" doktor="D1" status="Potvrdjen" godina="2026" mjesec="4" sat="8" />
+    </termini>
+    <doktorId>D1</doktorId>
+    <godina>2026</godina>
+    <mjesec>4</mjesec>
+    <ocekivano>false</ocekivano>
+  </scenarij>
+  <scenarij id="RG-03" grupa="RG" opis="lista kao iterator (nije ICollection) – zauzet">
+    <termini iterator="true">
+      <grupa dani="radni" termina="7" doktor="D1" status="Potvrdjen" godina="2026" mjesec="4" sat="8" />
+    </termini>
+    <doktorId>D1</doktorId>
+    <godina>2026</godina>
+    <mjesec>4</mjesec>
+    <ocekivano>true</ocekivano>
+  </scenarij>
+  <scenarij id="RG-04" grupa="RG" opis="lista kao iterator (nije ICollection) – nije zauzet">
+    <termini iterator="true">
+      <grupa dani="radniBez:2" termina="7" doktor="D1" status="Potvrdjen" godina="2026" mjesec="4" sat="8" />
+    </termini>
+    <doktorId>D1</doktorId>
+    <godina>2026</godina>
+    <mjesec>4</mjesec>
+    <ocekivano>false</ocekivano>
+  </scenarij>
+  <scenarij id="RG-05" grupa="RG" opis="mali broj termina (ICollection) – rani izlaz u V5">
+    <termini iterator="false">
+      <grupa dani="1-5" termina="7" doktor="D1" status="Potvrdjen" godina="2026" mjesec="4" sat="8" />
+    </termini>
+    <doktorId>D1</doktorId>
+    <godina>2026</godina>
+    <mjesec>4</mjesec>
+    <ocekivano>false</ocekivano>
+  </scenarij>
+  <scenarij id="RG-06" grupa="RG" opis="termini dva doktora pomiješani, D1 pun">
+    <termini iterator="false">
+      <grupa dani="radni" termina="3" doktor="D2" status="Potvrdjen" godina="2026" mjesec="4" sat="8" />
+      <grupa dani="radni" termina="7" doktor="D1" status="Potvrdjen" godina="2026" mjesec="4" sat="8" />
+    </termini>
+    <doktorId>D1</doktorId>
+    <godina>2026</godina>
+    <mjesec>4</mjesec>
+    <ocekivano>true</ocekivano>
+  </scenarij>
+  <scenarij id="RG-07" grupa="RG" opis="decembar 2026 (23 radna dana) pun">
+    <termini iterator="false">
+      <grupa dani="radni" termina="7" doktor="D1" status="Potvrdjen" godina="2026" mjesec="12" sat="8" />
+    </termini>
+    <doktorId>D1</doktorId>
+    <godina>2026</godina>
+    <mjesec>12</mjesec>
+    <ocekivano>true</ocekivano>
+  </scenarij>
+</scenariji>
