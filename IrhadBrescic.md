@@ -185,23 +185,23 @@ MC/DC za složene uslove:
 
 **Alat korišten za mjerenje:** BenchmarkDotNet 0.15.2 sa `[MemoryDiagnoser]`, Release build, 4 warmup i 12 mjernih iteracija po metodi; broj poziva po iteraciji bira BenchmarkDotNet.
 
-Ulaz su termini za 5 doktora kroz mart–maj 2026, sa 5 (mjesec nije zauzet) ili 7 (zauzet) termina po radnom danu. Mjereno na: Ubuntu 24.04 (cloud VM), Intel Xeon 2.30 GHz, .NET 10.0.16. Puni rezultati: [`benchmark-ZauzetostMjeseca.md`](dodatak_izvjestaju/irhad_brescic/benchmark-ZauzetostMjeseca.md).
+Ulaz su termini za 5 doktora kroz mart–maj 2026, sa 5 (mjesec nije zauzet) ili 7 (zauzet) termina po radnom danu. Mjereno na: Windows 11 (Arm64, virtuelna mašina na Macu), .NET 9.0.23. Puni rezultati: [`benchmark-ZauzetostMjeseca.md`](dodatak_izvjestaju/irhad_brescic/benchmark-ZauzetostMjeseca.md).
 
 ### 3.1. Pregled primijenjenih tehnika i rezultata mjerenja
 
 | Faza / Tehnika tuninga | Git Commit Hash | Opis izmjene (1 rečenica) | Vrijeme izvršavanja, 5 / 7 termina po danu ($\mu s$) | Alocirana memorija (B) | McCabe ($V(G)$) | Indeks održavanja (MI) |
 | :--- | :---: | :--- | :---: | :---: | :---: | :---: |
-| **0. Baseline (prije tuninga)** – `JeMjesecZauzet` | `99d844d` | Početno stanje metode | 10.66 / 14.10 | 6776 | 11 | 54 |
-| **1. Unaprijed izračunat rezultat i redukcija jačine** – `JeMjesecZauzet2` | `c827fc2` | Prve 4 sedmice uvijek imaju 20 radnih dana, pa petlja ide samo kroz dane od 29. do kraja mjeseca. | 10.47 / 15.04 | 6776 | 13 | 53 |
-| **2. Niz brojača umjesto `GroupBy`** – `JeMjesecZauzet3` | `6be26fe` | LINQ grupisanje je zamijenjeno nizom `int[32]` u kojem je indeks dan u mjesecu. | 3.23 / 5.10 | 152 | 17 | 51 |
-| **3. Minimiziranje rada unutar petlje i uređivanje testova** – `JeMjesecZauzet4` | `59aa25d` | Datum se poredi sa granicama mjeseca izračunatim jednom, a poređenje stringa je zadnje. | 2.59 / 3.49 | 152 | 17 | 50 |
-| **4. Prekid čim je rezultat poznat** – `JeMjesecZauzet5` | `f4d7bb2` | Vraća `false` ako ukupno nema dovoljno termina, a brojanje staje čim je popunjeno dovoljno dana. | 2.46 / 4.18 | 152 | 20 | 48 |
+| **0. Baseline (prije tuninga)** – `JeMjesecZauzet` | `99d844d` | Početno stanje metode | 28.53 / 37.12 | 6840 | 11 | 54 |
+| **1. Unaprijed izračunat rezultat i redukcija jačine** – `JeMjesecZauzet2` | `c827fc2` | Prve 4 sedmice uvijek imaju 20 radnih dana, pa petlja ide samo kroz dane od 29. do kraja mjeseca. | 27.57 / 37.39 | 6840 | 13 | 53 |
+| **2. Niz brojača umjesto `GroupBy`** – `JeMjesecZauzet3` | `6be26fe` | LINQ grupisanje je zamijenjeno nizom `int[32]` u kojem je indeks dan u mjesecu. | 23.00 / 32.00 | 192 | 17 | 51 |
+| **3. Minimiziranje rada unutar petlje i uređivanje testova** – `JeMjesecZauzet4` | `59aa25d` | Datum se poredi sa granicama mjeseca izračunatim jednom, a poređenje stringa je zadnje. | 17.31 / 24.50 | 192 | 17 | 50 |
+| **4. Prekid čim je rezultat poznat** – `JeMjesecZauzet5` | `f4d7bb2` | Vraća `false` ako ukupno nema dovoljno termina, a brojanje staje čim je popunjeno dovoljno dana. | 17.38 / 24.44 | 192 | 20 | 48 |
 
 ### 3.2. Diskusija (Performanse vs. Kvalitet koda)
 
 **Git commit hash sa implementiranim promjenama:** `f4d7bb2`
 
-**Kratka analiza (maksimalno 4 rečenice):** Najviše je donio niz brojača, oko 3 puta kraće vrijeme i 152 B umjesto 6776 B, jer `GroupBy` pravi grupu za svaki dan iako treba samo broj termina. Granice mjeseca su skratile vrijeme za još 20–32 %, dok faza 1 nema mjerljiv efekat jer petlja od najviše 31 prolaza nije usko grlo pored oko 2000 termina. Prekid u fazi 4 nije se isplatio (za 7 termina je sporiji od faze 3), jer lista sadrži termine svih doktora pa se rani izlaz ne aktivira. CC je porastao sa 11 na 20, a MI pao sa 54 na 48, jer su LINQ pozivi zamijenjeni eksplicitnim petljama i dodatnim uslovima.
+**Kratka analiza (maksimalno 4 rečenice):** Niz brojača je smanjio alokaciju sa 6840 B na 192 B i vrijeme za 14–19 %, jer `GroupBy` pravi grupu za svaki dan iako treba samo broj termina. Vrijeme je najviše skratila faza 3 (još 23–25 %), jer se datum svakog termina poredi sa dvije unaprijed izračunate granice umjesto da se razlaže na godinu i mjesec, pa je metoda ukupno oko 1.5–1.6 puta brža. Faze 1 i 4 nemaju značajan efekat: petlja od najviše 31 dana nije usko grlo pored oko 2000 termina, a prekid ne preskače skupi prolaz kroz termine. CC je porastao sa 11 na 20, a MI pao sa 54 na 48, jer su LINQ pozivi zamijenjeni eksplicitnim petljama i dodatnim uslovima.
 
 ---
 
@@ -246,4 +246,4 @@ Uticaj koraka na metrike glavne metode:
 
 ### 4.3. Zaključak o refaktoringu
 
-**Kratka analiza (maksimalno 3 rečenice):** Glavna metoda je pala na CC 3 i MI 68 i čita se kao niz koraka, a nijedna pomoćna metoda nema CC veći od 4. Ukupna kompleksnost nije nestala nego je raspoređena: zbir CC-a svih metoda je 25, naspram 20 prije refaktoringa. Performanse su ostale u rangu tuning verzija (2.70 / 4.95 µs i 152 B), a svih 47 scenarija daje isti rezultat u svih 8 verzija.
+**Kratka analiza (maksimalno 3 rečenice):** Glavna metoda je pala na CC 3 i MI 68 i čita se kao niz koraka, a nijedna pomoćna metoda nema CC veći od 4. Ukupna kompleksnost nije nestala nego je raspoređena: zbir CC-a svih metoda je 25, naspram 20 prije refaktoringa. Performanse su ostale iste kao poslije tuninga (17.51 / 24.51 µs i 192 B), a svih 47 scenarija daje isti rezultat u svih 8 verzija.
