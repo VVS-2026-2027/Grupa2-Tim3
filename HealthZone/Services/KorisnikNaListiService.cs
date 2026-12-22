@@ -3,7 +3,7 @@ using HealthZone.Repositories;
 
 namespace HealthZone.Services
 {
-    public class KorisnikNaListiService : IKorisnikNaListiService
+    public partial class KorisnikNaListiService : IKorisnikNaListiService
     {
         private readonly IKorisnikNaListiRepository _korisnikNaListiRepository;
         private readonly IListaCekanjaRepository _listaCekanjaRepository;
