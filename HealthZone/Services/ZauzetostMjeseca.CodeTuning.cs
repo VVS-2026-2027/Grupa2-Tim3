@@ -93,5 +93,57 @@ namespace HealthZone.Services
 
             return zauzetiDaniCount >= radniDaniUMjesecu;
         }
+
+        // ─── VERZIJA 4 ───────────────────────────────────────────────────────
+        // Tehnika: TUNING PETLJI – minimiziranje rada unutar petlje, i
+        // TUNING LOGIČKIH IZRAZA – uređivanje testova (najjeftiniji prvi).
+        // t.Datum.Year i t.Datum.Month svaki put iznova razlažu datum na dijelove; zamijenjeni
+        // su jednim poređenjem sa granicama mjeseca izračunatim jednom, prije petlje.
+        // Redoslijed: enum (Status) → DateTime (dva poređenja long vrijednosti) → string
+        // (DoktorID, najskuplje poređenje), pa short-circuit odbaci većinu termina prije
+        // poređenja stringova.
+        public static bool JeMjesecZauzet4(IEnumerable<Termin> termini, string doktorId, int godina, int mjesec)
+        {
+            if (string.IsNullOrEmpty(doktorId))
+                return false;
+
+            if (termini == null)
+                throw new Exception(PorukaNemaTermina);
+
+            if (mjesec < 1 || mjesec > 12)
+                throw new Exception(PorukaNevalidanMjesec);
+
+            int ukupnoSlotova = 7;
+
+            int brojDana = DateTime.DaysInMonth(godina, mjesec);
+            int radniDaniUMjesecu = 20;
+            int danUSedmici = (int)new DateTime(godina, mjesec, 29 > brojDana ? brojDana : 29).DayOfWeek;
+            for (int dan = 29; dan <= brojDana; dan++)
+            {
+                if (danUSedmici != (int)DayOfWeek.Saturday && danUSedmici != (int)DayOfWeek.Sunday)
+                    radniDaniUMjesecu++;
+                danUSedmici = danUSedmici == 6 ? 0 : danUSedmici + 1;
+            }
+
+            // ← TUNING: granice mjeseca jednom, izvan petlje
+            var pocetakMjeseca = new DateTime(godina, mjesec, 1);
+            var pocetakSljedeceg = pocetakMjeseca.AddMonths(1);
+
+            var terminaPoDanu = new int[32];
+            foreach (var t in termini)
+            {
+                // ← TUNING: najjeftiniji test prvi, string na kraju
+                if (t.Status != Status.Otkazan && t.Datum >= pocetakMjeseca && t.Datum < pocetakSljedeceg
+                    && t.DoktorID == doktorId)
+                    terminaPoDanu[t.Datum.Day]++;
+            }
+
+            int zauzetiDaniCount = 0;
+            for (int dan = 1; dan <= brojDana; dan++)
+                if (terminaPoDanu[dan] >= ukupnoSlotova)
+                    zauzetiDaniCount++;
+
+            return zauzetiDaniCount >= radniDaniUMjesecu;
+        }
     }
 }
