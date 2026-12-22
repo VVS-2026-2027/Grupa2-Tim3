@@ -42,6 +42,10 @@ public static class ProcjenaCekanjaWhiteBoxPodaci
     private static IEnumerable<XElement> Scenariji(string grupa) =>
         SviScenariji().Where(x => (string)x.Attribute("grupa")! == grupa);
 
+    // Fiksno vrijeme umjesto DateTime.Now: podaci moraju biti isti pri svakom učitavanju, inače
+    // Test Explorer ne može povezati scenarij sa rezultatom i ostavlja ga kao "Not Run".
+    private static readonly DateTime Sada = new(2026, 12, 21, 8, 0, 0);
+
     // Gradi listu čekanja. prioritet="bezKorisnika" → Korisnik = null (navigacija nije učitana),
     // prioritet="bezPrioriteta" → Korisnik postoji, ali Prioritet = null.
     public static List<KorisnikNaListi>? NapraviListu(XElement scenarij)
@@ -50,25 +54,26 @@ public static class ProcjenaCekanjaWhiteBoxPodaci
         if ((bool?)pacijenti.Attribute("null") == true)
             return null;
 
-        var sada = DateTime.Now;
         return pacijenti.Elements("pacijent")
             .Select((p, i) => new KorisnikNaListi
             {
                 KorisnikNaListiID = i + 1,
                 ListaID = 1,
                 KorisnikID = (string)p.Attribute("korisnikId")!,
-                Datum = sada.AddHours(-(int)p.Attribute("prijavaPrijeSati")!),
+                Datum = Sada.AddHours(-(int)p.Attribute("prijavaPrijeSati")!),
                 Korisnik = NapraviKorisnika((string)p.Attribute("korisnikId")!, (string)p.Attribute("prioritet")!)
             })
             .ToList();
     }
 
-    private static Korisnik? NapraviKorisnika(string id, string prioritet) => prioritet switch
-    {
-        "bezKorisnika" => null,
-        "bezPrioriteta" => new Korisnik { Id = id, Ime = id, Prezime = id, Prioritet = null },
-        _ => new Korisnik { Id = id, Ime = id, Prezime = id, Prioritet = Enum.Parse<Prioritet>(prioritet) }
-    };
+    // SecurityStamp i ConcurrencyStamp su postavljeni jer ih IdentityUser inače puni nasumičnim Guid-om.
+    private static Korisnik? NapraviKorisnika(string id, string prioritet) =>
+        prioritet == "bezKorisnika" ? null : new Korisnik
+        {
+            Id = id, Ime = id, Prezime = id,
+            Prioritet = prioritet == "bezPrioriteta" ? null : Enum.Parse<Prioritet>(prioritet),
+            SecurityStamp = id, ConcurrencyStamp = id
+        };
 
     // Grupe scenarija po white-box tehnici (DynamicData traži metodu bez parametara).
     public static IEnumerable<object[]> IskaziValidni() => Validni("NI");

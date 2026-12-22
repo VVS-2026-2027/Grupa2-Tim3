@@ -14,7 +14,14 @@
 
 U slučaju da je kompleksnost odabrane metode manja od 7, potrebno je proširiti i obrazložiti na koji je način to urađeno. Metoda mora da se kompajlira. 
 
-TDD metoda iz 1. dijela `IzracunajMinuteCekanja(int pozicija, int trajanjePregledaMin)` ima V(G) = 3 i nema petlji, pa sam je proširio kao *overload* sa četiri parametra (`IList<KorisnikNaListi>, string, int, int`). Nova metoda sama određuje ko je ispred pacijenta (prioritet, pa datum prijave), trajanje pregleda računa po prioritetu (150 % / 100 % / 75 %), nakon svaka 4 pregleda dodaje pauzu od 15 min, a posao koji ne stane u radni dan od 480 min prenosi na sljedeći dan (+960 min). Stara metoda i njeni testovi su ostali nepromijenjeni, a proširena metoda se kompajlira i ima V(G) = 13 (alat: 18).
+Metoda iz 1. dijela projekta, `IzracunajMinuteCekanja(int pozicija, int trajanjePregledaMin)`, ima samo dvije `if` provjere i nijednu petlju (V(G) = 3). Zato sam dodao novu verziju istog naziva (*overload*), koja umjesto pozicije prima cijelu listu čekanja: `(IList<KorisnikNaListi>, string, int, int)`. Nova metoda:
+
+* sortira listu po prioritetu, pa po datumu prijave, i tako sama odredi ko je ispred pacijenta,
+* sabira trajanje pregleda svih koji su ispred njega (visok prioritet traje 150 %, srednji 100 %, a nizak 75 % osnovnog trajanja),
+* nakon svaka 4 pregleda dodaje pauzu od 15 minuta,
+* posao koji ne stane u radni dan od 480 minuta prenosi na sljedeći dan, pa dodaje i 960 minuta kada ambulanta ne radi.
+
+Tako je metoda dobila `if`, `switch`, `foreach` i `while`, pa je V(G) = 13 (Visual Studio računa 18). Stara metoda i njeni testovi nisu mijenjani, a cijelo rješenje se kompajlira.
 
 ## 1. McCabe metrika i kontrolni graf 
 
@@ -32,13 +39,9 @@ TDD metoda iz 1. dijela `IzracunajMinuteCekanja(int pozicija, int trajanjePregle
 ### 1.2. Kontrolni graf i IDE Code Metrics
 * **Rukom nacrtan kontrolni graf (CFG):** 
 
-  ![Rukom nacrtan kontrolni graf (fotografija)](dodatak_izvjestaju/ahmed_spahic/cfg-rukom.jpg)
+  ![Rukom nacrtan kontrolni graf](dodatak_izvjestaju/ahmed_spahic/cfg-rukom.jpg)
 
-  $V(G) = E - N + 2 = 36 - 25 + 2 = 13$; binarne odluke: $P + 1 = 12 + 1 = 13$; broj regija: 13.
-
-  Isti graf u digitalnom obliku (kod sa brojevima čvorova: [V1-cvorovi.md](dodatak_izvjestaju/ahmed_spahic/V1-cvorovi.md)):
-
-  ![Kontrolni graf metode, digitalna verzija](dodatak_izvjestaju/ahmed_spahic/cfg-V1.png)
+  $V(G) = E - N + 2 = 36 - 25 + 2 = 13$; binarne odluke: $P + 1 = 12 + 1 = 13$; broj regija: 13 (na crtežu nije upisana oznaka R9, to je regija desno od čvora 16).
 
 * **Screenshot IDE Code Metrics alata:**
 
@@ -60,7 +63,7 @@ TDD metoda iz 1. dijela `IzracunajMinuteCekanja(int pozicija, int trajanjePregle
   * **P13** (TC-54): 1 → 3 → 5 → 6 → 8 → (9 → 10 → 11 → 12)×2 → 9 → 19 → 21 → 22 → 24 → 25
 
 ### 1.3. Diskusija kvaliteta koda
- **Kratka analiza (maksimalno 3 rečenice):** V(G) = 13 je iznad preporučenih 10 (Predavanje 7: „alarm za pojačanu kontrolu i podjelu modula“), a za testiranje znači bazni skup od 13 nezavisnih puteva. MI 47 je na skali Visual Studija (0–100) u zelenoj zoni (≥ 20), ali je znatno niži nego kod TDD metode (76), jer proširena metoda sama validira ulaz, sortira listu, sabira preglede i preračunava radne dane (coupling 12). Testabilnost je ipak dobra, jer metoda sve prima kroz parametre i ne zavisi od baze ni drugih servisa, pa mockovi nisu potrebni.
+ **Kratka analiza (maksimalno 3 rečenice):** V(G) = 13 je iznad preporučene granice od 10, što je po Predavanju 7 „alarm za pojačanu kontrolu i podjelu modula“, a za testiranje znači da bazni skup ima 13 nezavisnih puteva. MI = 47 je po skali Visual Studija još u zelenoj zoni (od 20 naviše), ali je znatno manji nego kod stare metode (76), jer nova metoda radi četiri posla odjednom: provjerava ulaz, sortira listu, sabira preglede i računa radne dane. Testirati je ipak lako, jer sve dobija kroz parametre i ne koristi bazu ni druge servise, pa mockovi nisu potrebni.
 
 ---
 
@@ -142,7 +145,13 @@ TDD metoda iz 1. dijela `IzracunajMinuteCekanja(int pozicija, int trajanjePregle
 ### 2.3. Dokaz izvršavanja i pokrivenosti
  **Screenshot Test Runner-a i Code Coverage alata:**
 
-  ![Test Explorer i izvještaj o pokrivenosti koda](dodatak_izvjestaju/ahmed_spahic/testovi-i-pokrivenost.png)
+  White-box testovi TC-01–TC-54 iz tabele 2.2, svi prolaze:
+
+  ![Rezultat pokretanja white-box testova](dodatak_izvjestaju/ahmed_spahic/testovi.png)
+
+  Pokrivenost klase `ProcjenaCekanjaService`, 100 % linija i 100 % grana:
+
+  ![Izvještaj o pokrivenosti koda](dodatak_izvjestaju/ahmed_spahic/pokrivenost.png)
 
 ---
 
@@ -164,7 +173,7 @@ TDD metoda iz 1. dijela `IzracunajMinuteCekanja(int pozicija, int trajanjePregle
 ### 3.2. Diskusija (Performanse vs. Kvalitet koda)
  **Git commit hash sa implementiranim promjenama:** `b884efe`
 
- **Kratka analiza (maksimalno 4 rečenice):** Prve tri tehnike zajedno (V4 u odnosu na V1) daju samo 3–6 %, jer vrijeme troši sortiranje liste, a ne tijelo petlje; uklonile su grananja, pa je CC pao sa 18 na 13, a MI porastao na 49. V5 (lazy evaluacija) izbacuje sortiranje i kroz listu prolazi samo dva puta, pa je 6–10× brža (za 1000 pacijenata 28,39 → 2,83 μs) i alocira 40 B umjesto 32.504 B. CC je pri tome porastao na 23, a MI pao na 42, jer redoslijed koji je prije davao LINQ sada određuju ručno napisani uslovi sa `&&` i `||`. Najbrža verzija je zato ujedno najlošija po metrikama, pa poslije tuninga slijedi refaktoring.
+ **Kratka analiza (maksimalno 4 rečenice):** Prve tri tehnike (V2–V4) su zajedno ubrzale metodu samo 3–6 %, jer najviše vremena odlazi na sortiranje liste, a one mijenjaju samo petlju i računanje poslije nje; usput su uklonile dio grananja, pa je V(G) pao sa 18 na 13, a MI porastao sa 47 na 49. Najviše je donijela lazy evaluacija (V5): umjesto da sortira cijelu listu, metoda dva puta prođe kroz nju, pa je 6–10 puta brža (za 1000 pacijenata 2,83 umjesto 28,39 μs) i alocira 40 B umjesto 32.504 B. Cijena je lošiji kod, jer redoslijed koji je prije određivao LINQ sada određuju ručno napisani uslovi sa `&&` i `||`, pa je V(G) porastao na 23, a MI pao na 42. Najbrža verzija je tako ujedno najteža za održavanje, i zato poslije tuninga slijedi refaktoring.
 
 ---
 
@@ -197,4 +206,4 @@ TDD metoda iz 1. dijela `IzracunajMinuteCekanja(int pozicija, int trajanjePregle
   ![Visual Studio, Code Metrics Results: konačno stanje (V8)](dodatak_izvjestaju/ahmed_spahic/code-metrics-kraj.png)
 
 ### 4.3. Zaključak o refaktoringu
- **Kratka analiza (maksimalno 3 rečenice):** Glavna metoda se sada čita kao algoritam od četiri koraka, pa je V(G) pao sa 23 na 2, a MI porastao sa 42 na 72. Kompleksnost nije nestala, nego je raspoređena na male metode od kojih nijedna nema V(G) veći od 5, pa se svaka može zasebno razumjeti i izmijeniti. Cijena je mala: V8 je 8–34 % sporija od V5 (za 1000 pacijenata 3,45 naspram 2,83 μs), ali i dalje 4–8× brža od polazne metode.
+ **Kratka analiza (maksimalno 3 rečenice):** Glavna metoda sada ima četiri jasna koraka (provjeri ulaz, nađi pacijenta, saberi minute ispred njega, pretvori ih u kalendarsko vrijeme), pa je V(G) pao sa 23 na 2, a MI porastao sa 42 na 72. Složenost nije nestala, nego je podijeljena na male metode od kojih nijedna nema V(G) veći od 5, pa se svaka može zasebno pročitati, razumjeti i izmijeniti. Cijena je mala: V8 je 8–34 % sporija od V5 (za 1000 pacijenata 3,45 umjesto 2,83 μs), ali je i dalje 4–8 puta brža od polazne metode.
