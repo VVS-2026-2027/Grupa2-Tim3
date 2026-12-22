@@ -127,5 +127,72 @@ namespace HealthZone.Services
 
             return jedinstveni;
         }
+
+        // ─── VERZIJA 4 ───────────────────────────────────────────────────────
+        // Tehnika: TUNING LOGIČKIH IZRAZA – prekid provjere čim je rezultat poznat.
+        // a) traženje duplikata staje (break) čim se nađe prvi isti pacijent,
+        // b) bubble sort staje čim jedan prolaz ne napravi nijednu zamjenu (lista je sortirana);
+        //    za već skoro sortiranu listu (tipično: novi pacijenti se dodaju na kraj) to je
+        //    1–2 prolaza umjesto n − 1.
+        public static List<KorisnikNaListi> IzracunajRedoslijed4(IList<KorisnikNaListi> lista, DateTime sada)
+        {
+            if (lista == null)
+                throw new Exception(PorukaNemaListe);
+
+            var jedinstveni = new List<KorisnikNaListi>();
+            foreach (var k in lista)
+            {
+                if (k == null)
+                    continue;
+
+                bool duplikat = false;
+                foreach (var j in jedinstveni)
+                {
+                    if (j.KorisnikID == k.KorisnikID)
+                    {
+                        duplikat = true;
+                        break;                              // ← TUNING a)
+                    }
+                }
+
+                if (!duplikat)
+                    jedinstveni.Add(k);
+            }
+
+            var granica30 = sada.AddDays(-30);
+            var granica14 = sada.AddDays(-14);
+
+            var efektivni = new int[jedinstveni.Count];
+            for (int i = 0; i < jedinstveni.Count; i++)
+            {
+                int prioritet = (int)(jedinstveni[i].Korisnik?.Prioritet ?? Prioritet.Nizak);
+                var datum = jedinstveni[i].Datum;
+                if (datum < granica30)
+                    prioritet += 2;
+                else if (datum < granica14)
+                    prioritet += 1;
+                if (prioritet > (int)Prioritet.Visok)
+                    prioritet = (int)Prioritet.Visok;
+                efektivni[i] = prioritet;
+            }
+
+            bool bilaZamjena = true;
+            for (int i = 0; i < jedinstveni.Count - 1 && bilaZamjena; i++)   // ← TUNING b)
+            {
+                bilaZamjena = false;
+                for (int j = 0; j < jedinstveni.Count - 1 - i; j++)
+                {
+                    if (efektivni[j + 1] > efektivni[j]
+                        || (efektivni[j + 1] == efektivni[j] && jedinstveni[j + 1].Datum < jedinstveni[j].Datum))
+                    {
+                        (jedinstveni[j], jedinstveni[j + 1]) = (jedinstveni[j + 1], jedinstveni[j]);
+                        (efektivni[j], efektivni[j + 1]) = (efektivni[j + 1], efektivni[j]);
+                        bilaZamjena = true;
+                    }
+                }
+            }
+
+            return jedinstveni;
+        }
     }
 }

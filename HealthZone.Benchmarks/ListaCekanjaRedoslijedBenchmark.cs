@@ -47,4 +47,7 @@ public class ListaCekanjaRedoslijedBenchmark
 
     [Benchmark(Description = "V3 granice datuma")]
     public int V3() => KorisnikNaListiService.IzracunajRedoslijed3(_lista, Sada).Count;
+
+    [Benchmark(Description = "V4 prekid petlji")]
+    public int V4() => KorisnikNaListiService.IzracunajRedoslijed4(_lista, Sada).Count;
 }

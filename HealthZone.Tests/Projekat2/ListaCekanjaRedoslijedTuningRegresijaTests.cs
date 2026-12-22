@@ -16,6 +16,7 @@ public static class ListaCekanjaRedoslijedTuningPodaci
         ("V1 original", KorisnikNaListiService.IzracunajRedoslijed),
         ("V2 kesirani prioriteti", KorisnikNaListiService.IzracunajRedoslijed2),
         ("V3 granice datuma", KorisnikNaListiService.IzracunajRedoslijed3),
+        ("V4 prekid petlji", KorisnikNaListiService.IzracunajRedoslijed4),
     };
 
     public static IEnumerable<object?[]> SveVerzijeValidni() =>
