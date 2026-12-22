@@ -1,0 +1,567 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Projekat 2 (Ahmed Spahić): white-box scenariji za proširenu IzracunajMinuteCekanja.
+     T = osnovno trajanje pregleda (Visok 150 %, Srednji 100 %, Nizak/bez prioriteta 75 %),
+     pauza 15 min nakon svaka 4 pregleda, radni dan 480 min, noć 960 min.
+     prijavaPrijeSati: koliko sati prije sada se pacijent prijavio (veći broj = ranija prijava). -->
+<scenariji>
+  <scenarij id="TC-01" grupa="NI" opis="Svi iskazi validnog toka: sva 3 prioriteta, pauza, pacijent iza K, prelazak na sljedeći dan">
+    <pacijenti>
+      <pacijent korisnikId="A" prioritet="Visok" prijavaPrijeSati="10" />
+      <pacijent korisnikId="B" prioritet="Srednji" prijavaPrijeSati="9" />
+      <pacijent korisnikId="C" prioritet="Nizak" prijavaPrijeSati="8" />
+      <pacijent korisnikId="D" prioritet="bezPrioriteta" prijavaPrijeSati="7" />
+      <pacijent korisnikId="K" prioritet="Nizak" prijavaPrijeSati="2" />
+      <pacijent korisnikId="E" prioritet="Nizak" prijavaPrijeSati="1" />
+    </pacijenti>
+    <korisnikId>K</korisnikId>
+    <trajanjePregledaMin>20</trajanjePregledaMin>
+    <minutaRadnogDana>400</minutaRadnogDana>
+    <ocekivaneMinute>1055</ocekivaneMinute>
+  </scenarij>
+  <scenarij id="TC-02" grupa="NI-IZ" opis="throw: lista je null">
+    <pacijenti null="true" />
+    <korisnikId>K</korisnikId>
+    <trajanjePregledaMin>20</trajanjePregledaMin>
+    <minutaRadnogDana>0</minutaRadnogDana>
+    <ocekivanaPoruka>Lista čekanja nije proslijeđena.</ocekivanaPoruka>
+  </scenarij>
+  <scenarij id="TC-03" grupa="NI-IZ" opis="throw: trajanje 0">
+    <pacijenti>
+      <pacijent korisnikId="K" prioritet="Srednji" prijavaPrijeSati="1" />
+    </pacijenti>
+    <korisnikId>K</korisnikId>
+    <trajanjePregledaMin>0</trajanjePregledaMin>
+    <minutaRadnogDana>0</minutaRadnogDana>
+    <ocekivanaPoruka>Trajanje pregleda mora biti veće od 0.</ocekivanaPoruka>
+  </scenarij>
+  <scenarij id="TC-04" grupa="NI-IZ" opis="throw: minuta izvan radnog vremena">
+    <pacijenti>
+      <pacijent korisnikId="K" prioritet="Srednji" prijavaPrijeSati="1" />
+    </pacijenti>
+    <korisnikId>K</korisnikId>
+    <trajanjePregledaMin>20</trajanjePregledaMin>
+    <minutaRadnogDana>-1</minutaRadnogDana>
+    <ocekivanaPoruka>Trenutno vrijeme mora biti unutar radnog vremena (0–479 min).</ocekivanaPoruka>
+  </scenarij>
+  <scenarij id="TC-05" grupa="NI-IZ" opis="throw: pacijent nije na listi (prazna lista)">
+    <pacijenti>
+    </pacijenti>
+    <korisnikId>K</korisnikId>
+    <trajanjePregledaMin>20</trajanjePregledaMin>
+    <minutaRadnogDana>0</minutaRadnogDana>
+    <ocekivanaPoruka>Pacijent nije na listi čekanja.</ocekivanaPoruka>
+  </scenarij>
+  <scenarij id="TC-06" grupa="GR-SWITCH" opis="case Visok">
+    <pacijenti>
+      <pacijent korisnikId="A" prioritet="Visok" prijavaPrijeSati="5" />
+      <pacijent korisnikId="K" prioritet="Nizak" prijavaPrijeSati="1" />
+    </pacijenti>
+    <korisnikId>K</korisnikId>
+    <trajanjePregledaMin>20</trajanjePregledaMin>
+    <minutaRadnogDana>0</minutaRadnogDana>
+    <ocekivaneMinute>30</ocekivaneMinute>
+  </scenarij>
+  <scenarij id="TC-07" grupa="GR-SWITCH" opis="case Srednji">
+    <pacijenti>
+      <pacijent korisnikId="A" prioritet="Srednji" prijavaPrijeSati="5" />
+      <pacijent korisnikId="K" prioritet="Nizak" prijavaPrijeSati="1" />
+    </pacijenti>
+    <korisnikId>K</korisnikId>
+    <trajanjePregledaMin>20</trajanjePregledaMin>
+    <minutaRadnogDana>0</minutaRadnogDana>
+    <ocekivaneMinute>20</ocekivaneMinute>
+  </scenarij>
+  <scenarij id="TC-08" grupa="GR-SWITCH" opis="default (Nizak)">
+    <pacijenti>
+      <pacijent korisnikId="A" prioritet="Nizak" prijavaPrijeSati="5" />
+      <pacijent korisnikId="K" prioritet="Nizak" prijavaPrijeSati="1" />
+    </pacijenti>
+    <korisnikId>K</korisnikId>
+    <trajanjePregledaMin>20</trajanjePregledaMin>
+    <minutaRadnogDana>0</minutaRadnogDana>
+    <ocekivaneMinute>15</ocekivaneMinute>
+  </scenarij>
+  <scenarij id="TC-09" grupa="GR-PAUZA" opis="if pauza = false (3 pregleda)">
+    <pacijenti>
+      <pacijent korisnikId="S1" prioritet="Srednji" prijavaPrijeSati="20" />
+      <pacijent korisnikId="S2" prioritet="Srednji" prijavaPrijeSati="19" />
+      <pacijent korisnikId="S3" prioritet="Srednji" prijavaPrijeSati="18" />
+      <pacijent korisnikId="K" prioritet="Srednji" prijavaPrijeSati="1" />
+    </pacijenti>
+    <korisnikId>K</korisnikId>
+    <trajanjePregledaMin>20</trajanjePregledaMin>
+    <minutaRadnogDana>0</minutaRadnogDana>
+    <ocekivaneMinute>60</ocekivaneMinute>
+  </scenarij>
+  <scenarij id="TC-10" grupa="GR-PAUZA" opis="if pauza = true (4 pregleda)">
+    <pacijenti>
+      <pacijent korisnikId="S1" prioritet="Srednji" prijavaPrijeSati="20" />
+      <pacijent korisnikId="S2" prioritet="Srednji" prijavaPrijeSati="19" />
+      <pacijent korisnikId="S3" prioritet="Srednji" prijavaPrijeSati="18" />
+      <pacijent korisnikId="S4" prioritet="Srednji" prijavaPrijeSati="17" />
+      <pacijent korisnikId="K" prioritet="Srednji" prijavaPrijeSati="1" />
+    </pacijenti>
+    <korisnikId>K</korisnikId>
+    <trajanjePregledaMin>20</trajanjePregledaMin>
+    <minutaRadnogDana>0</minutaRadnogDana>
+    <ocekivaneMinute>95</ocekivaneMinute>
+  </scenarij>
+  <scenarij id="TC-11" grupa="GR-IZA" opis="if !pronadjen = false za pacijenta iza K">
+    <pacijenti>
+      <pacijent korisnikId="K" prioritet="Visok" prijavaPrijeSati="5" />
+      <pacijent korisnikId="X" prioritet="Nizak" prijavaPrijeSati="1" />
+    </pacijenti>
+    <korisnikId>K</korisnikId>
+    <trajanjePregledaMin>20</trajanjePregledaMin>
+    <minutaRadnogDana>0</minutaRadnogDana>
+    <ocekivaneMinute>0</ocekivaneMinute>
+  </scenarij>
+  <scenarij id="TC-12" grupa="GR-WHILE" opis="while = false (posao stane u ostatak dana)">
+    <pacijenti>
+      <pacijent korisnikId="S1" prioritet="Srednji" prijavaPrijeSati="20" />
+      <pacijent korisnikId="K" prioritet="Srednji" prijavaPrijeSati="1" />
+    </pacijenti>
+    <korisnikId>K</korisnikId>
+    <trajanjePregledaMin>20</trajanjePregledaMin>
+    <minutaRadnogDana>459</minutaRadnogDana>
+    <ocekivaneMinute>20</ocekivaneMinute>
+  </scenarij>
+  <scenarij id="TC-13" grupa="GR-WHILE" opis="while = true (prelazak na sljedeći dan)">
+    <pacijenti>
+      <pacijent korisnikId="S1" prioritet="Srednji" prijavaPrijeSati="20" />
+      <pacijent korisnikId="K" prioritet="Srednji" prijavaPrijeSati="1" />
+    </pacijenti>
+    <korisnikId>K</korisnikId>
+    <trajanjePregledaMin>20</trajanjePregledaMin>
+    <minutaRadnogDana>470</minutaRadnogDana>
+    <ocekivaneMinute>980</ocekivaneMinute>
+  </scenarij>
+  <scenarij id="TC-14" grupa="GR-IZ" opis="if lista == null = true">
+    <pacijenti null="true" />
+    <korisnikId>K</korisnikId>
+    <trajanjePregledaMin>20</trajanjePregledaMin>
+    <minutaRadnogDana>0</minutaRadnogDana>
+    <ocekivanaPoruka>Lista čekanja nije proslijeđena.</ocekivanaPoruka>
+  </scenarij>
+  <scenarij id="TC-15" grupa="GR-IZ" opis="if trajanje &lt;= 0 = true">
+    <pacijenti>
+      <pacijent korisnikId="K" prioritet="Srednji" prijavaPrijeSati="1" />
+    </pacijenti>
+    <korisnikId>K</korisnikId>
+    <trajanjePregledaMin>-5</trajanjePregledaMin>
+    <minutaRadnogDana>0</minutaRadnogDana>
+    <ocekivanaPoruka>Trajanje pregleda mora biti veće od 0.</ocekivanaPoruka>
+  </scenarij>
+  <scenarij id="TC-16" grupa="GR-IZ" opis="if minuta izvan radnog vremena = true">
+    <pacijenti>
+      <pacijent korisnikId="K" prioritet="Srednji" prijavaPrijeSati="1" />
+    </pacijenti>
+    <korisnikId>K</korisnikId>
+    <trajanjePregledaMin>20</trajanjePregledaMin>
+    <minutaRadnogDana>480</minutaRadnogDana>
+    <ocekivanaPoruka>Trenutno vrijeme mora biti unutar radnog vremena (0–479 min).</ocekivanaPoruka>
+  </scenarij>
+  <scenarij id="TC-17" grupa="GR-IZ" opis="if !pronadjen poslije petlje = true">
+    <pacijenti>
+      <pacijent korisnikId="A" prioritet="Srednji" prijavaPrijeSati="5" />
+    </pacijenti>
+    <korisnikId>K</korisnikId>
+    <trajanjePregledaMin>20</trajanjePregledaMin>
+    <minutaRadnogDana>0</minutaRadnogDana>
+    <ocekivanaPoruka>Pacijent nije na listi čekanja.</ocekivanaPoruka>
+  </scenarij>
+  <scenarij id="TC-18" grupa="UV-RV" opis="C1=F, C2=F: minuta 0 (donja granica)">
+    <pacijenti>
+      <pacijent korisnikId="S1" prioritet="Srednji" prijavaPrijeSati="20" />
+      <pacijent korisnikId="K" prioritet="Srednji" prijavaPrijeSati="1" />
+    </pacijenti>
+    <korisnikId>K</korisnikId>
+    <trajanjePregledaMin>20</trajanjePregledaMin>
+    <minutaRadnogDana>0</minutaRadnogDana>
+    <ocekivaneMinute>20</ocekivaneMinute>
+  </scenarij>
+  <scenarij id="TC-19" grupa="UV-RV" opis="C1=F, C2=F: minuta 479 (gornja granica)">
+    <pacijenti>
+      <pacijent korisnikId="S1" prioritet="Srednji" prijavaPrijeSati="20" />
+      <pacijent korisnikId="K" prioritet="Srednji" prijavaPrijeSati="1" />
+    </pacijenti>
+    <korisnikId>K</korisnikId>
+    <trajanjePregledaMin>20</trajanjePregledaMin>
+    <minutaRadnogDana>479</minutaRadnogDana>
+    <ocekivaneMinute>980</ocekivaneMinute>
+  </scenarij>
+  <scenarij id="TC-20" grupa="UV-RV-IZ" opis="C1=T (C2 se ne računa): minuta -1">
+    <pacijenti>
+      <pacijent korisnikId="S1" prioritet="Srednji" prijavaPrijeSati="20" />
+      <pacijent korisnikId="K" prioritet="Srednji" prijavaPrijeSati="1" />
+    </pacijenti>
+    <korisnikId>K</korisnikId>
+    <trajanjePregledaMin>20</trajanjePregledaMin>
+    <minutaRadnogDana>-1</minutaRadnogDana>
+    <ocekivanaPoruka>Trenutno vrijeme mora biti unutar radnog vremena (0–479 min).</ocekivanaPoruka>
+  </scenarij>
+  <scenarij id="TC-21" grupa="UV-RV-IZ" opis="C1=F, C2=T: minuta 480">
+    <pacijenti>
+      <pacijent korisnikId="S1" prioritet="Srednji" prijavaPrijeSati="20" />
+      <pacijent korisnikId="K" prioritet="Srednji" prijavaPrijeSati="1" />
+    </pacijenti>
+    <korisnikId>K</korisnikId>
+    <trajanjePregledaMin>20</trajanjePregledaMin>
+    <minutaRadnogDana>480</minutaRadnogDana>
+    <ocekivanaPoruka>Trenutno vrijeme mora biti unutar radnog vremena (0–479 min).</ocekivanaPoruka>
+  </scenarij>
+  <scenarij id="TC-22" grupa="UV-NULL" opis="Korisnik == null -&gt; Nizak">
+    <pacijenti>
+      <pacijent korisnikId="X" prioritet="bezKorisnika" prijavaPrijeSati="5" />
+      <pacijent korisnikId="K" prioritet="Nizak" prijavaPrijeSati="1" />
+    </pacijenti>
+    <korisnikId>K</korisnikId>
+    <trajanjePregledaMin>20</trajanjePregledaMin>
+    <minutaRadnogDana>0</minutaRadnogDana>
+    <ocekivaneMinute>15</ocekivaneMinute>
+  </scenarij>
+  <scenarij id="TC-23" grupa="UV-NULL" opis="Korisnik.Prioritet == null -&gt; Nizak">
+    <pacijenti>
+      <pacijent korisnikId="X" prioritet="bezPrioriteta" prijavaPrijeSati="5" />
+      <pacijent korisnikId="K" prioritet="Nizak" prijavaPrijeSati="1" />
+    </pacijenti>
+    <korisnikId>K</korisnikId>
+    <trajanjePregledaMin>20</trajanjePregledaMin>
+    <minutaRadnogDana>0</minutaRadnogDana>
+    <ocekivaneMinute>15</ocekivaneMinute>
+  </scenarij>
+  <scenarij id="TC-24" grupa="UV-NULL" opis="Prioritet postavljen (Visok) pobjeđuje raniji datum">
+    <pacijenti>
+      <pacijent korisnikId="K" prioritet="Nizak" prijavaPrijeSati="10" />
+      <pacijent korisnikId="X" prioritet="Visok" prijavaPrijeSati="1" />
+    </pacijenti>
+    <korisnikId>K</korisnikId>
+    <trajanjePregledaMin>20</trajanjePregledaMin>
+    <minutaRadnogDana>0</minutaRadnogDana>
+    <ocekivaneMinute>30</ocekivaneMinute>
+  </scenarij>
+  <scenarij id="TC-25" grupa="PE-FOR" opis="1 prolaz (samo K)">
+    <pacijenti>
+      <pacijent korisnikId="K" prioritet="Srednji" prijavaPrijeSati="1" />
+    </pacijenti>
+    <korisnikId>K</korisnikId>
+    <trajanjePregledaMin>20</trajanjePregledaMin>
+    <minutaRadnogDana>0</minutaRadnogDana>
+    <ocekivaneMinute>0</ocekivaneMinute>
+  </scenarij>
+  <scenarij id="TC-26" grupa="PE-FOR" opis="2 prolaza">
+    <pacijenti>
+      <pacijent korisnikId="S1" prioritet="Srednji" prijavaPrijeSati="20" />
+      <pacijent korisnikId="K" prioritet="Srednji" prijavaPrijeSati="1" />
+    </pacijenti>
+    <korisnikId>K</korisnikId>
+    <trajanjePregledaMin>20</trajanjePregledaMin>
+    <minutaRadnogDana>0</minutaRadnogDana>
+    <ocekivaneMinute>20</ocekivaneMinute>
+  </scenarij>
+  <scenarij id="TC-27" grupa="PE-FOR" opis="n-1 = 3 pregleda ispred (prije pauze)">
+    <pacijenti>
+      <pacijent korisnikId="S1" prioritet="Srednji" prijavaPrijeSati="20" />
+      <pacijent korisnikId="S2" prioritet="Srednji" prijavaPrijeSati="19" />
+      <pacijent korisnikId="S3" prioritet="Srednji" prijavaPrijeSati="18" />
+      <pacijent korisnikId="K" prioritet="Srednji" prijavaPrijeSati="1" />
+    </pacijenti>
+    <korisnikId>K</korisnikId>
+    <trajanjePregledaMin>20</trajanjePregledaMin>
+    <minutaRadnogDana>0</minutaRadnogDana>
+    <ocekivaneMinute>60</ocekivaneMinute>
+  </scenarij>
+  <scenarij id="TC-28" grupa="PE-FOR" opis="n = 4 pregleda ispred (tačno pauza)">
+    <pacijenti>
+      <pacijent korisnikId="S1" prioritet="Srednji" prijavaPrijeSati="20" />
+      <pacijent korisnikId="S2" prioritet="Srednji" prijavaPrijeSati="19" />
+      <pacijent korisnikId="S3" prioritet="Srednji" prijavaPrijeSati="18" />
+      <pacijent korisnikId="S4" prioritet="Srednji" prijavaPrijeSati="17" />
+      <pacijent korisnikId="K" prioritet="Srednji" prijavaPrijeSati="1" />
+    </pacijenti>
+    <korisnikId>K</korisnikId>
+    <trajanjePregledaMin>20</trajanjePregledaMin>
+    <minutaRadnogDana>0</minutaRadnogDana>
+    <ocekivaneMinute>95</ocekivaneMinute>
+  </scenarij>
+  <scenarij id="TC-29" grupa="PE-FOR" opis="n+1 = 5 pregleda ispred">
+    <pacijenti>
+      <pacijent korisnikId="S1" prioritet="Srednji" prijavaPrijeSati="20" />
+      <pacijent korisnikId="S2" prioritet="Srednji" prijavaPrijeSati="19" />
+      <pacijent korisnikId="S3" prioritet="Srednji" prijavaPrijeSati="18" />
+      <pacijent korisnikId="S4" prioritet="Srednji" prijavaPrijeSati="17" />
+      <pacijent korisnikId="S5" prioritet="Srednji" prijavaPrijeSati="16" />
+      <pacijent korisnikId="K" prioritet="Srednji" prijavaPrijeSati="1" />
+    </pacijenti>
+    <korisnikId>K</korisnikId>
+    <trajanjePregledaMin>20</trajanjePregledaMin>
+    <minutaRadnogDana>0</minutaRadnogDana>
+    <ocekivaneMinute>115</ocekivaneMinute>
+  </scenarij>
+  <scenarij id="TC-30" grupa="PE-FOR" opis="m = 8 pregleda ispred (dvije pauze)">
+    <pacijenti>
+      <pacijent korisnikId="S1" prioritet="Srednji" prijavaPrijeSati="20" />
+      <pacijent korisnikId="S2" prioritet="Srednji" prijavaPrijeSati="19" />
+      <pacijent korisnikId="S3" prioritet="Srednji" prijavaPrijeSati="18" />
+      <pacijent korisnikId="S4" prioritet="Srednji" prijavaPrijeSati="17" />
+      <pacijent korisnikId="S5" prioritet="Srednji" prijavaPrijeSati="16" />
+      <pacijent korisnikId="S6" prioritet="Srednji" prijavaPrijeSati="15" />
+      <pacijent korisnikId="S7" prioritet="Srednji" prijavaPrijeSati="14" />
+      <pacijent korisnikId="S8" prioritet="Srednji" prijavaPrijeSati="13" />
+      <pacijent korisnikId="K" prioritet="Srednji" prijavaPrijeSati="1" />
+    </pacijenti>
+    <korisnikId>K</korisnikId>
+    <trajanjePregledaMin>20</trajanjePregledaMin>
+    <minutaRadnogDana>0</minutaRadnogDana>
+    <ocekivaneMinute>190</ocekivaneMinute>
+  </scenarij>
+  <scenarij id="TC-31" grupa="PE-FOR-0" opis="0 prolaza (prazna lista)">
+    <pacijenti>
+    </pacijenti>
+    <korisnikId>K</korisnikId>
+    <trajanjePregledaMin>20</trajanjePregledaMin>
+    <minutaRadnogDana>0</minutaRadnogDana>
+    <ocekivanaPoruka>Pacijent nije na listi čekanja.</ocekivanaPoruka>
+  </scenarij>
+  <scenarij id="TC-32" grupa="PE-WHILE" opis="0 prolaza, najveći posao koji stane (kapacitet-1)">
+    <pacijenti>
+      <pacijent korisnikId="S1" prioritet="Srednji" prijavaPrijeSati="20" />
+      <pacijent korisnikId="K" prioritet="Srednji" prijavaPrijeSati="1" />
+    </pacijenti>
+    <korisnikId>K</korisnikId>
+    <trajanjePregledaMin>20</trajanjePregledaMin>
+    <minutaRadnogDana>459</minutaRadnogDana>
+    <ocekivaneMinute>20</ocekivaneMinute>
+  </scenarij>
+  <scenarij id="TC-33" grupa="PE-WHILE" opis="1 prolaz, posao tačno = kapacitet">
+    <pacijenti>
+      <pacijent korisnikId="S1" prioritet="Srednji" prijavaPrijeSati="20" />
+      <pacijent korisnikId="K" prioritet="Srednji" prijavaPrijeSati="1" />
+    </pacijenti>
+    <korisnikId>K</korisnikId>
+    <trajanjePregledaMin>20</trajanjePregledaMin>
+    <minutaRadnogDana>460</minutaRadnogDana>
+    <ocekivaneMinute>980</ocekivaneMinute>
+  </scenarij>
+  <scenarij id="TC-34" grupa="PE-WHILE" opis="1 prolaz, tipičan">
+    <pacijenti>
+      <pacijent korisnikId="S1" prioritet="Srednji" prijavaPrijeSati="20" />
+      <pacijent korisnikId="S2" prioritet="Srednji" prijavaPrijeSati="19" />
+      <pacijent korisnikId="K" prioritet="Srednji" prijavaPrijeSati="1" />
+    </pacijenti>
+    <korisnikId>K</korisnikId>
+    <trajanjePregledaMin>20</trajanjePregledaMin>
+    <minutaRadnogDana>450</minutaRadnogDana>
+    <ocekivaneMinute>1000</ocekivaneMinute>
+  </scenarij>
+  <scenarij id="TC-35" grupa="PE-WHILE" opis="2 prolaza">
+    <pacijenti>
+      <pacijent korisnikId="S1" prioritet="Srednji" prijavaPrijeSati="20" />
+      <pacijent korisnikId="S2" prioritet="Srednji" prijavaPrijeSati="19" />
+      <pacijent korisnikId="S3" prioritet="Srednji" prijavaPrijeSati="18" />
+      <pacijent korisnikId="S4" prioritet="Srednji" prijavaPrijeSati="17" />
+      <pacijent korisnikId="S5" prioritet="Srednji" prijavaPrijeSati="16" />
+      <pacijent korisnikId="K" prioritet="Srednji" prijavaPrijeSati="1" />
+    </pacijenti>
+    <korisnikId>K</korisnikId>
+    <trajanjePregledaMin>120</trajanjePregledaMin>
+    <minutaRadnogDana>400</minutaRadnogDana>
+    <ocekivaneMinute>2535</ocekivaneMinute>
+  </scenarij>
+  <scenarij id="TC-36" grupa="PE-WHILE" opis="m = 4 prolaza">
+    <pacijenti>
+      <pacijent korisnikId="S1" prioritet="Srednji" prijavaPrijeSati="20" />
+      <pacijent korisnikId="S2" prioritet="Srednji" prijavaPrijeSati="19" />
+      <pacijent korisnikId="S3" prioritet="Srednji" prijavaPrijeSati="18" />
+      <pacijent korisnikId="S4" prioritet="Srednji" prijavaPrijeSati="17" />
+      <pacijent korisnikId="S5" prioritet="Srednji" prijavaPrijeSati="16" />
+      <pacijent korisnikId="S6" prioritet="Srednji" prijavaPrijeSati="15" />
+      <pacijent korisnikId="S7" prioritet="Srednji" prijavaPrijeSati="14" />
+      <pacijent korisnikId="S8" prioritet="Srednji" prijavaPrijeSati="13" />
+      <pacijent korisnikId="S9" prioritet="Srednji" prijavaPrijeSati="12" />
+      <pacijent korisnikId="K" prioritet="Srednji" prijavaPrijeSati="1" />
+    </pacijenti>
+    <korisnikId>K</korisnikId>
+    <trajanjePregledaMin>240</trajanjePregledaMin>
+    <minutaRadnogDana>0</minutaRadnogDana>
+    <ocekivaneMinute>6030</ocekivaneMinute>
+  </scenarij>
+  <scenarij id="TC-37" grupa="TP-MR" opis="minuteRada: def (=0) -&gt; use (return)">
+    <pacijenti>
+      <pacijent korisnikId="K" prioritet="Srednji" prijavaPrijeSati="1" />
+    </pacijenti>
+    <korisnikId>K</korisnikId>
+    <trajanjePregledaMin>20</trajanjePregledaMin>
+    <minutaRadnogDana>100</minutaRadnogDana>
+    <ocekivaneMinute>0</ocekivaneMinute>
+  </scenarij>
+  <scenarij id="TC-38" grupa="TP-MR" opis="minuteRada: def (+= trajanje) -&gt; use (while) -&gt; use (return)">
+    <pacijenti>
+      <pacijent korisnikId="S1" prioritet="Srednji" prijavaPrijeSati="20" />
+      <pacijent korisnikId="S2" prioritet="Srednji" prijavaPrijeSati="19" />
+      <pacijent korisnikId="K" prioritet="Srednji" prijavaPrijeSati="1" />
+    </pacijenti>
+    <korisnikId>K</korisnikId>
+    <trajanjePregledaMin>20</trajanjePregledaMin>
+    <minutaRadnogDana>100</minutaRadnogDana>
+    <ocekivaneMinute>40</ocekivaneMinute>
+  </scenarij>
+  <scenarij id="TC-39" grupa="TP-MR" opis="minuteRada: def (+= pauza) -&gt; use (return)">
+    <pacijenti>
+      <pacijent korisnikId="S1" prioritet="Srednji" prijavaPrijeSati="20" />
+      <pacijent korisnikId="S2" prioritet="Srednji" prijavaPrijeSati="19" />
+      <pacijent korisnikId="S3" prioritet="Srednji" prijavaPrijeSati="18" />
+      <pacijent korisnikId="S4" prioritet="Srednji" prijavaPrijeSati="17" />
+      <pacijent korisnikId="K" prioritet="Srednji" prijavaPrijeSati="1" />
+    </pacijenti>
+    <korisnikId>K</korisnikId>
+    <trajanjePregledaMin>20</trajanjePregledaMin>
+    <minutaRadnogDana>100</minutaRadnogDana>
+    <ocekivaneMinute>95</ocekivaneMinute>
+  </scenarij>
+  <scenarij id="TC-40" grupa="TP-MR" opis="minuteRada: def (-= u while) -&gt; use (return)">
+    <pacijenti>
+      <pacijent korisnikId="S1" prioritet="Srednji" prijavaPrijeSati="20" />
+      <pacijent korisnikId="S2" prioritet="Srednji" prijavaPrijeSati="19" />
+      <pacijent korisnikId="K" prioritet="Srednji" prijavaPrijeSati="1" />
+    </pacijenti>
+    <korisnikId>K</korisnikId>
+    <trajanjePregledaMin>20</trajanjePregledaMin>
+    <minutaRadnogDana>450</minutaRadnogDana>
+    <ocekivaneMinute>1000</ocekivaneMinute>
+  </scenarij>
+  <scenarij id="TC-41" grupa="TP-PR" opis="pronadjen: def (=false) -&gt; use (if !pronadjen poslije petlje)">
+    <pacijenti>
+      <pacijent korisnikId="A" prioritet="Visok" prijavaPrijeSati="3" />
+      <pacijent korisnikId="B" prioritet="Nizak" prijavaPrijeSati="2" />
+    </pacijenti>
+    <korisnikId>K</korisnikId>
+    <trajanjePregledaMin>20</trajanjePregledaMin>
+    <minutaRadnogDana>0</minutaRadnogDana>
+    <ocekivanaPoruka>Pacijent nije na listi čekanja.</ocekivanaPoruka>
+  </scenarij>
+  <scenarij id="TC-42" grupa="PU-IZ" opis="P1: 1-2-25 (lista null)">
+    <pacijenti null="true" />
+    <korisnikId>K</korisnikId>
+    <trajanjePregledaMin>20</trajanjePregledaMin>
+    <minutaRadnogDana>0</minutaRadnogDana>
+    <ocekivanaPoruka>Lista čekanja nije proslijeđena.</ocekivanaPoruka>
+  </scenarij>
+  <scenarij id="TC-43" grupa="PU-IZ" opis="P2: 1-3-4-25 (trajanje 0)">
+    <pacijenti>
+      <pacijent korisnikId="K" prioritet="Srednji" prijavaPrijeSati="1" />
+    </pacijenti>
+    <korisnikId>K</korisnikId>
+    <trajanjePregledaMin>0</trajanjePregledaMin>
+    <minutaRadnogDana>0</minutaRadnogDana>
+    <ocekivanaPoruka>Trajanje pregleda mora biti veće od 0.</ocekivanaPoruka>
+  </scenarij>
+  <scenarij id="TC-44" grupa="PU-IZ" opis="P3: 1-3-5-7-25 (minuta &lt; 0)">
+    <pacijenti>
+      <pacijent korisnikId="K" prioritet="Srednji" prijavaPrijeSati="1" />
+    </pacijenti>
+    <korisnikId>K</korisnikId>
+    <trajanjePregledaMin>20</trajanjePregledaMin>
+    <minutaRadnogDana>-1</minutaRadnogDana>
+    <ocekivanaPoruka>Trenutno vrijeme mora biti unutar radnog vremena (0–479 min).</ocekivanaPoruka>
+  </scenarij>
+  <scenarij id="TC-45" grupa="PU-IZ" opis="P4: 1-3-5-6-7-25 (minuta &gt;= 480)">
+    <pacijenti>
+      <pacijent korisnikId="K" prioritet="Srednji" prijavaPrijeSati="1" />
+    </pacijenti>
+    <korisnikId>K</korisnikId>
+    <trajanjePregledaMin>20</trajanjePregledaMin>
+    <minutaRadnogDana>480</minutaRadnogDana>
+    <ocekivanaPoruka>Trenutno vrijeme mora biti unutar radnog vremena (0–479 min).</ocekivanaPoruka>
+  </scenarij>
+  <scenarij id="TC-46" grupa="PU-IZ" opis="P5: ...-8-9-19-20-25 (prazna lista)">
+    <pacijenti>
+    </pacijenti>
+    <korisnikId>K</korisnikId>
+    <trajanjePregledaMin>20</trajanjePregledaMin>
+    <minutaRadnogDana>0</minutaRadnogDana>
+    <ocekivanaPoruka>Pacijent nije na listi čekanja.</ocekivanaPoruka>
+  </scenarij>
+  <scenarij id="TC-47" grupa="PU" opis="P6: ...-9-10-11-12-9-19-21-22-24-25 (samo K)">
+    <pacijenti>
+      <pacijent korisnikId="K" prioritet="Srednji" prijavaPrijeSati="1" />
+    </pacijenti>
+    <korisnikId>K</korisnikId>
+    <trajanjePregledaMin>20</trajanjePregledaMin>
+    <minutaRadnogDana>0</minutaRadnogDana>
+    <ocekivaneMinute>0</ocekivaneMinute>
+  </scenarij>
+  <scenarij id="TC-48" grupa="PU" opis="P7: ...-12-13-14-17-9-... (Visok ispred)">
+    <pacijenti>
+      <pacijent korisnikId="A" prioritet="Visok" prijavaPrijeSati="5" />
+      <pacijent korisnikId="K" prioritet="Nizak" prijavaPrijeSati="1" />
+    </pacijenti>
+    <korisnikId>K</korisnikId>
+    <trajanjePregledaMin>20</trajanjePregledaMin>
+    <minutaRadnogDana>0</minutaRadnogDana>
+    <ocekivaneMinute>30</ocekivaneMinute>
+  </scenarij>
+  <scenarij id="TC-49" grupa="PU" opis="P8: ...-12-13-15-17-9-... (Srednji ispred)">
+    <pacijenti>
+      <pacijent korisnikId="A" prioritet="Srednji" prijavaPrijeSati="5" />
+      <pacijent korisnikId="K" prioritet="Nizak" prijavaPrijeSati="1" />
+    </pacijenti>
+    <korisnikId>K</korisnikId>
+    <trajanjePregledaMin>20</trajanjePregledaMin>
+    <minutaRadnogDana>0</minutaRadnogDana>
+    <ocekivaneMinute>20</ocekivaneMinute>
+  </scenarij>
+  <scenarij id="TC-50" grupa="PU" opis="P9: ...-12-13-16-17-9-... (Nizak ispred)">
+    <pacijenti>
+      <pacijent korisnikId="A" prioritet="Nizak" prijavaPrijeSati="5" />
+      <pacijent korisnikId="K" prioritet="Nizak" prijavaPrijeSati="1" />
+    </pacijenti>
+    <korisnikId>K</korisnikId>
+    <trajanjePregledaMin>20</trajanjePregledaMin>
+    <minutaRadnogDana>0</minutaRadnogDana>
+    <ocekivaneMinute>15</ocekivaneMinute>
+  </scenarij>
+  <scenarij id="TC-51" grupa="PU" opis="P10: ...-17-18-9-... (pauza)">
+    <pacijenti>
+      <pacijent korisnikId="S1" prioritet="Srednji" prijavaPrijeSati="20" />
+      <pacijent korisnikId="S2" prioritet="Srednji" prijavaPrijeSati="19" />
+      <pacijent korisnikId="S3" prioritet="Srednji" prijavaPrijeSati="18" />
+      <pacijent korisnikId="S4" prioritet="Srednji" prijavaPrijeSati="17" />
+      <pacijent korisnikId="K" prioritet="Srednji" prijavaPrijeSati="1" />
+    </pacijenti>
+    <korisnikId>K</korisnikId>
+    <trajanjePregledaMin>20</trajanjePregledaMin>
+    <minutaRadnogDana>0</minutaRadnogDana>
+    <ocekivaneMinute>95</ocekivaneMinute>
+  </scenarij>
+  <scenarij id="TC-52" grupa="PU" opis="P11: ...-22-23-22-24-25 (prelazak dana)">
+    <pacijenti>
+      <pacijent korisnikId="S1" prioritet="Srednji" prijavaPrijeSati="20" />
+      <pacijent korisnikId="K" prioritet="Srednji" prijavaPrijeSati="1" />
+    </pacijenti>
+    <korisnikId>K</korisnikId>
+    <trajanjePregledaMin>20</trajanjePregledaMin>
+    <minutaRadnogDana>470</minutaRadnogDana>
+    <ocekivaneMinute>980</ocekivaneMinute>
+  </scenarij>
+  <scenarij id="TC-53" grupa="PU" opis="P12: ...-10-12-9-... (pacijent iza K)">
+    <pacijenti>
+      <pacijent korisnikId="K" prioritet="Visok" prijavaPrijeSati="5" />
+      <pacijent korisnikId="X" prioritet="Nizak" prijavaPrijeSati="1" />
+    </pacijenti>
+    <korisnikId>K</korisnikId>
+    <trajanjePregledaMin>20</trajanjePregledaMin>
+    <minutaRadnogDana>0</minutaRadnogDana>
+    <ocekivaneMinute>0</ocekivaneMinute>
+  </scenarij>
+  <scenarij id="TC-54" grupa="PU" opis="P13: ...-9-10-11-12-9-10-11-12-9-19-... (K dva puta na listi, petlja K dvaput)">
+    <pacijenti>
+      <pacijent korisnikId="K" prioritet="Srednji" prijavaPrijeSati="5" />
+      <pacijent korisnikId="K" prioritet="Srednji" prijavaPrijeSati="1" />
+    </pacijenti>
+    <korisnikId>K</korisnikId>
+    <trajanjePregledaMin>20</trajanjePregledaMin>
+    <minutaRadnogDana>0</minutaRadnogDana>
+    <ocekivaneMinute>0</ocekivaneMinute>
+  </scenarij>
+</scenariji>
