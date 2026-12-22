@@ -45,7 +45,7 @@ public static bool JeMjesecZauzet(IEnumerable<Termin> termini, string doktorId, 
 
 ## 1. McCabe metrika i kontrolni graf
 
-**Početni Git commit hash (baseline):** `[HASH 1]`
+**Početni Git commit hash (baseline):** `99d844d`
 
 ### 1.1. Poređenje ručnog proračuna i IDE alata
 
@@ -97,7 +97,7 @@ Redoslijed prolaza određuje kalendar: 4 moguće dužine mjeseca × 7 mogućih p
 
 ## 2. White-box testiranje
 
-**Git commit hash sa implementiranim testovima:** `[HASH 2]`
+**Git commit hash sa implementiranim testovima:** `085466e`
 
 Testovi su u `HealthZone.Tests/Projekat2/ZauzetostMjesecaWhiteBoxTests.cs`, a podaci u `HealthZone.Tests/TestData/xml/ZauzetostMjeseca_whitebox.xml`.
 
@@ -191,15 +191,15 @@ Ulaz su termini za 5 doktora kroz mart–maj 2026, sa 5 (mjesec nije zauzet) ili
 
 | Faza / Tehnika tuninga | Git Commit Hash | Opis izmjene (1 rečenica) | Vrijeme izvršavanja, 5 / 7 termina po danu ($\mu s$) | Alocirana memorija (B) | McCabe ($V(G)$) | Indeks održavanja (MI) |
 | :--- | :---: | :--- | :---: | :---: | :---: | :---: |
-| **0. Baseline (prije tuninga)** – `JeMjesecZauzet` | `[HASH 1]` | Početno stanje metode | 10.66 / 14.10 | 6776 | 11 | 54 |
-| **1. Unaprijed izračunat rezultat i redukcija jačine** – `JeMjesecZauzet2` | `[HASH 3]` | Prve 4 sedmice uvijek imaju 20 radnih dana, pa petlja ide samo kroz dane od 29. do kraja mjeseca. | 10.47 / 15.04 | 6776 | 13 | 53 |
-| **2. Niz brojača umjesto `GroupBy`** – `JeMjesecZauzet3` | `[HASH 4]` | LINQ grupisanje je zamijenjeno nizom `int[32]` u kojem je indeks dan u mjesecu. | 3.23 / 5.10 | 152 | 17 | 51 |
-| **3. Minimiziranje rada unutar petlje i uređivanje testova** – `JeMjesecZauzet4` | `[HASH 5]` | Datum se poredi sa granicama mjeseca izračunatim jednom, a poređenje stringa je zadnje. | 2.59 / 3.49 | 152 | 17 | 50 |
-| **4. Prekid čim je rezultat poznat** – `JeMjesecZauzet5` | `[HASH 6]` | Vraća `false` ako ukupno nema dovoljno termina, a brojanje staje čim je popunjeno dovoljno dana. | 2.46 / 4.18 | 152 | 20 | 48 |
+| **0. Baseline (prije tuninga)** – `JeMjesecZauzet` | `99d844d` | Početno stanje metode | 10.66 / 14.10 | 6776 | 11 | 54 |
+| **1. Unaprijed izračunat rezultat i redukcija jačine** – `JeMjesecZauzet2` | `c827fc2` | Prve 4 sedmice uvijek imaju 20 radnih dana, pa petlja ide samo kroz dane od 29. do kraja mjeseca. | 10.47 / 15.04 | 6776 | 13 | 53 |
+| **2. Niz brojača umjesto `GroupBy`** – `JeMjesecZauzet3` | `6be26fe` | LINQ grupisanje je zamijenjeno nizom `int[32]` u kojem je indeks dan u mjesecu. | 3.23 / 5.10 | 152 | 17 | 51 |
+| **3. Minimiziranje rada unutar petlje i uređivanje testova** – `JeMjesecZauzet4` | `59aa25d` | Datum se poredi sa granicama mjeseca izračunatim jednom, a poređenje stringa je zadnje. | 2.59 / 3.49 | 152 | 17 | 50 |
+| **4. Prekid čim je rezultat poznat** – `JeMjesecZauzet5` | `f4d7bb2` | Vraća `false` ako ukupno nema dovoljno termina, a brojanje staje čim je popunjeno dovoljno dana. | 2.46 / 4.18 | 152 | 20 | 48 |
 
 ### 3.2. Diskusija (Performanse vs. Kvalitet koda)
 
-**Git commit hash sa implementiranim promjenama:** `[HASH 6]`
+**Git commit hash sa implementiranim promjenama:** `f4d7bb2`
 
 **Kratka analiza (maksimalno 4 rečenice):** Najviše je donio niz brojača, oko 3 puta kraće vrijeme i 152 B umjesto 6776 B, jer `GroupBy` pravi grupu za svaki dan iako treba samo broj termina. Granice mjeseca su skratile vrijeme za još 20–32 %, dok faza 1 nema mjerljiv efekat jer petlja od najviše 31 prolaza nije usko grlo pored oko 2000 termina. Prekid u fazi 4 nije se isplatio (za 7 termina je sporiji od faze 3), jer lista sadrži termine svih doktora pa se rani izlaz ne aktivira. CC je porastao sa 11 na 20, a MI pao sa 54 na 48, jer su LINQ pozivi zamijenjeni eksplicitnim petljama i dodatnim uslovima.
 
@@ -207,7 +207,7 @@ Ulaz su termini za 5 doktora kroz mart–maj 2026, sa 5 (mjesec nije zauzet) ili
 
 ## 4. Refaktoring
 
-**Finalni Git commit hash (nakon refaktoringa):** `[HASH 7]`
+**Finalni Git commit hash (nakon refaktoringa):** `af85a17`
 
 Refaktoring polazi od zadnje tuning verzije (`JeMjesecZauzet5`), a koraci su sačuvani kao `JeMjesecZauzet6`, `7` i `8`.
 
